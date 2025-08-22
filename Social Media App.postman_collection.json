@@ -1,0 +1,1513 @@
+{
+	"info": {
+		"_postman_id": "4ba70b36-a2d3-4ffa-8f21-aee5851aed30",
+		"name": "Social Media App",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44052102",
+		"_collection_link": "https://mohamedelbestawy.postman.co/workspace/Mohamed-ELBestawy's-Workspace~b10eae65-fced-4165-8549-4c5a68bc31ba/collection/44052102-4ba70b36-a2d3-4ffa-8f21-aee5851aed30?action=share&source=collection_link&creator=44052102"
+	},
+	"item": [
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "user-image",
+					"item": [
+						{
+							"name": "find-image-by-user-id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTcxMDUzOSwiZXhwIjoxNzU1Nzk2OTM5fQ.fOAGOOrc9MBvRKHmdlD76Ozm0GZlOr_gT-eaBj1S8r0",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/users/images/image?userId=2",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"users",
+										"images",
+										"image"
+									],
+									"query": [
+										{
+											"key": "userId",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "find-my-user-profile-image",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTcxMDUzOSwiZXhwIjoxNzU1Nzk2OTM5fQ.fOAGOOrc9MBvRKHmdlD76Ozm0GZlOr_gT-eaBj1S8r0",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/users/images/me/image",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"users",
+										"images",
+										"me",
+										"image"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "add-my-user-profile-image",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTcxMDUzOSwiZXhwIjoxNzU1Nzk2OTM5fQ.fOAGOOrc9MBvRKHmdlD76Ozm0GZlOr_gT-eaBj1S8r0",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/Mohamed ELBestawy/Desktop/#eren #attack_on_titan _.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/users/images/me/upload",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"users",
+										"images",
+										"me",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-my-user-profile-image",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/Mohamed ELBestawy/Desktop/founding-titan-attack-on-titan-final-season-part-3-4k-wallpaper-uhdpaper.com-914@1@j.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/users/images/me/image/update",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"users",
+										"images",
+										"me",
+										"image",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-my-user-profile-image",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/users/images/me/image/delete",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"users",
+										"images",
+										"me",
+										"image",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "update-profile-info",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibW9oYW1lZEBnbWFpbC5jb20iLCJpYXQiOjE3NTU1NTQ4NzIsImV4cCI6MTc1NTY0MTI3Mn0.6JQDqbiICXAHDx8-dCldsO8tRBf_q48ScB8FHfLUREY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\":\"ahmed\",\r\n    \"lastName\":\"ade\",\r\n    \"bio\": \"java backend developersa\",\r\n    \"birthDate\":\"2002-05-08\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/users/me/profile",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"me",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "change-password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibW9oYW1lZEBnbWFpbC5jb20iLCJpYXQiOjE3NTUwMjcxNTEsImV4cCI6MTc1NTExMzU1MX0.1iMmo0T_7_nBemNMqIilgsRwCY4t9pkh4FY05vyVIoI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"currentPassword\":\"@Mohamed123456\",\r\n    \"newPassword\":\"@Ahmed12345\",\r\n    \"confirmNewPassword\": \"@Ahmed12345\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/users/me/password",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"me",
+								"password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "restore-my-account",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibW9oYW1lZEBnbWFpbC5jb20iLCJpYXQiOjE3NTU1NjMzODksImV4cCI6MTc1NTY0OTc4OX0.d983X3QFEqA2oKXTCLa2c2gGYrW9Xpzi3TSxGJL0LhQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/me/restore",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"me",
+								"restore"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-my-account",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibW9oYW1lZEBnbWFpbC5jb20iLCJpYXQiOjE3NTU1NjMzODksImV4cCI6MTc1NTY0OTc4OX0.d983X3QFEqA2oKXTCLa2c2gGYrW9Xpzi3TSxGJL0LhQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/me",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-my-user-profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTYwNTUsImV4cCI6MTc1NTk4MjQ1NX0.JQO54AdXCKl_NR-mthljXGnWLlBdseQuRNVn0vVpT_s",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/me",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-user-by-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoiYWhtZWRAZ21haWwuY29tIiwiaWF0IjoxNzU1NTU1MzIzLCJleHAiOjE3NTU2NDE3MjN9.yYU1VW8J2eVF8lGXSUKwe8WSuwypyHUfIVfwXRbGyrc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/id/2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"id",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-by-username",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/username/sama@gmail.com",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"username",
+								"sama@gmail.com"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/search?keyword=sa",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"search"
+							],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "sa",
+									"description": "search by username or firstname or last name"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-all-users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/all",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\":\"rawan\",\r\n    \"lastName\":\"g\",\r\n    \"username\":\"rg838836@gmail.com\",\r\n    \"password\":\"@Mohamed123456\",\r\n    \"confirmPassword\": \"@Mohamed123456\",\r\n    \"gender\": \"FEMALE\",\r\n    \"birthDate\": \"2001-09-16\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/register",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"sama@gmail.com\",\r\n    \"password\":\"@Mohamed123456\"\r\n}\r\n\r\n// {\r\n//     \"username\":\"rawan1@gmail.com\",\r\n//     \"password\":\"@Mohamed123456\"\r\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/login",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "refresh-token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"refreshToken\":\"eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiUkVGUkVTSF9UT0tFTiIsInN1YiI6Im1vaGFtZWRAZ21haWwuY29tIiwiaWF0IjoxNzU1NTU0NTU0LCJleHAiOjE3NTYxNTkzNTR9.pJ6TeB6opr4EO5LZoBfkHvhkXFBNrleHuOzNcBKFPqY\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/refresh",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "forget-password-send-otp",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"rg838836@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/password/forget-password",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"password",
+								"forget-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reset-password-verify-otp",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"otp\": \"717806\",\r\n    \"newPassword\":\"@Rawannnnn123\",\r\n    \"confirmNewPassword\": \"@Rawannnnn123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/password/reset-password",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"password",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "follow",
+			"item": [
+				{
+					"name": "add-follow-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4ODkzMjYsImV4cCI6MTc1NTk3NTcyNn0.Njs38sqOgamrfWuXuEy_qfngLXimI1QcRPvyJuli5IE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/follow/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"follow",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "un-follow-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYxNzk0MCwiZXhwIjoxNzU1NzA0MzQwfQ.toiHdc7fU_Gx2IYyxkUF_Oxc81Wfva7Lf63TrbZxbr8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/unfollow/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"unfollow",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "count-followers-by-user-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYxNzk0MCwiZXhwIjoxNzU1NzA0MzQwfQ.toiHdc7fU_Gx2IYyxkUF_Oxc81Wfva7Lf63TrbZxbr8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/1/followers/count",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"1",
+								"followers",
+								"count"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "count-following-by-user-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYxNzk0MCwiZXhwIjoxNzU1NzA0MzQwfQ.toiHdc7fU_Gx2IYyxkUF_Oxc81Wfva7Lf63TrbZxbr8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/1/following/count",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"1",
+								"following",
+								"count"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list-following-by-user-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYxNzk0MCwiZXhwIjoxNzU1NzA0MzQwfQ.toiHdc7fU_Gx2IYyxkUF_Oxc81Wfva7Lf63TrbZxbr8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/5/following",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"5",
+								"following"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list-followers-by-user-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYxNzk0MCwiZXhwIjoxNzU1NzA0MzQwfQ.toiHdc7fU_Gx2IYyxkUF_Oxc81Wfva7Lf63TrbZxbr8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/4/followers",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"4",
+								"followers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "am-i-follow-this-user",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYxNzk0MCwiZXhwIjoxNzU1NzA0MzQwfQ.toiHdc7fU_Gx2IYyxkUF_Oxc81Wfva7Lf63TrbZxbr8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/follows/is-following/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"follows",
+								"is-following",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "post",
+			"item": [
+				{
+					"name": "post-image",
+					"item": [
+						{
+							"name": "add-images-to-post",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYTFAZ21haWwuY29tIiwiaWF0IjoxNzU1NjI2MTA3LCJleHAiOjE3NTU3MTI1MDd9.KlVtGH24PwXysVlQ_HRUoWfKQA6KNDQTLjzl5zfuSU0",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "files",
+											"type": "file",
+											"src": "/C:/Users/Mohamed ELBestawy/Desktop/#eren #attack_on_titan _.jpg"
+										},
+										{
+											"key": "files",
+											"type": "file",
+											"src": "/C:/Users/Mohamed ELBestawy/Desktop/founding-titan-attack-on-titan-final-season-part-3-4k-wallpaper-uhdpaper.com-914@1@j.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/posts/images/upload?postId=1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"posts",
+										"images",
+										"upload"
+									],
+									"query": [
+										{
+											"key": "postId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "find-images-to-post-by-image-id",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYTFAZ21haWwuY29tIiwiaWF0IjoxNzU1NjI2MTA3LCJleHAiOjE3NTU3MTI1MDd9.KlVtGH24PwXysVlQ_HRUoWfKQA6KNDQTLjzl5zfuSU0",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/posts/images/image?imageId=1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"posts",
+										"images",
+										"image"
+									],
+									"query": [
+										{
+											"key": "imageId",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "create-post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTg4OTE3OCwiZXhwIjoxNzU1OTc1NTc4fQ.5ebKm38Z_VUESr9h04KHzHbf9I3ghCUoFoPDsYWTP3M",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"Mosat 100 Used Tools isssn java\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/posts/create",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYyNTA1NiwiZXhwIjoxNzU1NzExNDU2fQ.jRfyFxJsxsLCunADDE47f-xv8P4uD0qqRF30Gt8X9S8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"Most 100 Used Tools in CSS\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/posts/update?postId=2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"update"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-post-by-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTYyNjYyOCwiZXhwIjoxNzU1NzEzMDI4fQ.1-hppB5uP8z_wraWAErPfGC2ODsgQmMVXuanOoocFEY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/posts/delete?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-all-posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTYwNTUsImV4cCI6MTc1NTk4MjQ1NX0.JQO54AdXCKl_NR-mthljXGnWLlBdseQuRNVn0vVpT_s",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/posts/all",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-all-posts-by-user-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYTFAZ21haWwuY29tIiwiaWF0IjoxNzU1NjI2MTA3LCJleHAiOjE3NTU3MTI1MDd9.KlVtGH24PwXysVlQ_HRUoWfKQA6KNDQTLjzl5zfuSU0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/posts/all/by-user?userId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"all",
+								"by-user"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-post-by-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYTFAZ21haWwuY29tIiwiaWF0IjoxNzU1NjI2MTA3LCJleHAiOjE3NTU3MTI1MDd9.KlVtGH24PwXysVlQ_HRUoWfKQA6KNDQTLjzl5zfuSU0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/posts/get?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"get"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-my-home-feed",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4ODkzMjYsImV4cCI6MTc1NTk3NTcyNn0.Njs38sqOgamrfWuXuEy_qfngLXimI1QcRPvyJuli5IE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/posts/feed",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"posts",
+								"feed"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "likes",
+			"item": [
+				{
+					"name": "like-post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTA0MTEsImV4cCI6MTc1NTk3NjgxMX0.nq18KGDOe8pgFNRY4a2UjdeNqlEEbb95kj-IdfrX1zQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/likes/like?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"likes",
+								"like"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "unlike-post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTA0MTEsImV4cCI6MTc1NTk3NjgxMX0.nq18KGDOe8pgFNRY4a2UjdeNqlEEbb95kj-IdfrX1zQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/likes/unlike?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"likes",
+								"unlike"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "count-of-likes-on-post-by-post-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4ODkzMjYsImV4cCI6MTc1NTk3NTcyNn0.Njs38sqOgamrfWuXuEy_qfngLXimI1QcRPvyJuli5IE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/likes/count?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"likes",
+								"count"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-users-whose-like-post-by-post-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTA0MTEsImV4cCI6MTc1NTk3NjgxMX0.nq18KGDOe8pgFNRY4a2UjdeNqlEEbb95kj-IdfrX1zQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/likes/users?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"likes",
+								"users"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "is-i-like-post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTA0MTEsImV4cCI6MTc1NTk3NjgxMX0.nq18KGDOe8pgFNRY4a2UjdeNqlEEbb95kj-IdfrX1zQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/likes/is-i-liked?postId=2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"likes",
+								"is-i-liked"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "comment",
+			"item": [
+				{
+					"name": "add-comment-by-postId",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTA0MTEsImV4cCI6MTc1NTk3NjgxMX0.nq18KGDOe8pgFNRY4a2UjdeNqlEEbb95kj-IdfrX1zQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\" : \"this is very very nice\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/comments/add?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"comments",
+								"add"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-comments-by-post-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTU0OTIsImV4cCI6MTc1NTk4MTg5Mn0.RAEMc_Oqky_PoQMXBwKydCkUtXIMbhvcwr-mI0r5PXc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/comments/by-post?postId=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"comments",
+								"by-post"
+							],
+							"query": [
+								{
+									"key": "postId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-by-comment-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTA0MTEsImV4cCI6MTc1NTk3NjgxMX0.nq18KGDOe8pgFNRY4a2UjdeNqlEEbb95kj-IdfrX1zQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"this is not nice\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/comments/update?commentId=2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"comments",
+								"update"
+							],
+							"query": [
+								{
+									"key": "commentId",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-comment-by-id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU4OTYwNTUsImV4cCI6MTc1NTk4MjQ1NX0.JQO54AdXCKl_NR-mthljXGnWLlBdseQuRNVn0vVpT_s",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/comments/delete?commentId=4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"comments",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "commentId",
+									"value": "4"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:8080/api/v1",
+			"type": "default"
+		}
+	]
+}

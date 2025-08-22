@@ -1,0 +1,81 @@
+package com.project.social_media_app.utils;
+
+import com.project.social_media_app.dto.request.ProfileUpdateRequest;
+import com.project.social_media_app.dto.request.RegistrationRequest;
+import com.project.social_media_app.dto.response.LikeResponse;
+import com.project.social_media_app.dto.response.UserResponseDto;
+import com.project.social_media_app.model.Like;
+import com.project.social_media_app.model.User;
+import com.project.social_media_app.repository.FollowsRepository;
+import com.project.social_media_app.service.FollowService;
+import io.micrometer.common.util.StringUtils;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class UserMapper {
+    private final PasswordEncoder passwordEncoder;
+    private final FollowsRepository followsRepository;
+
+    public void mergeUserInfo(User user, ProfileUpdateRequest request) {
+        if (StringUtils.isNotBlank(
+                request.getFirstName())
+                && !user.getFirstName().equals(request.getFirstName())) {
+            user.setFirstName(request.getFirstName());
+        }
+        if (StringUtils.isNotBlank(
+                request.getLastName())
+                && !user.getLastName().equals(request.getLastName())) {
+            user.setLastName(request.getLastName());
+        }
+        if (StringUtils.isNotBlank(request.getBio())) {
+            user.setBio(request.getBio());
+        }
+        if (request.getBirthDate() != null
+                && !request.getBirthDate().equals(user.getBirthDate())) {
+            user.setBirthDate(request.getBirthDate());
+        }
+    }
+
+    public User toUser(RegistrationRequest request) {
+        return User.builder()
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .username(request.getUsername())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .gender(request.getGender())
+                .birthDate(request.getBirthDate())
+                .build();
+    }
+
+    public UserResponseDto toDtoResponse(User user){
+        return UserResponseDto.builder()
+                .userId(user.getId())
+                .bio(user.getBio())
+                .username(user.getUsername())
+                .birthDate(user.getBirthDate())
+                .countOfFollowing(followsRepository.countByFollowerId(user.getId()))
+                .countOfFollowers(followsRepository.countByFollowingId(user.getId()))
+                .fullName(user.getFullName())
+                .gender(user.getGender())
+                .build();
+    }
+    public List<UserResponseDto> toDtoResponse(List<User> users) {
+        return users.stream()
+                .map(this::toDtoResponse)
+                .toList();
+    }
+
+    public Long principleToUserId(Authentication principle){
+        return ((User) principle.getPrincipal()).getId();
+    }
+    public User getAuthenticatedUser() {
+        return (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    }
+}

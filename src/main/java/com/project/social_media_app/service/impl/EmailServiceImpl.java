@@ -1,0 +1,57 @@
+package com.project.social_media_app.service.impl;
+
+import com.project.social_media_app.service.EmailService;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
+import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.thymeleaf.context.Context;
+import org.thymeleaf.spring6.SpringTemplateEngine;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class EmailServiceImpl implements EmailService {
+    private final JavaMailSender mailSender;
+    private final SpringTemplateEngine templateEngine;
+
+    public void sendEmail(
+            String to,
+            String fullName,
+            String activationCode
+    ) throws MessagingException {
+        MimeMessage mimeMessage = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(
+                mimeMessage,
+                MimeMessageHelper.MULTIPART_MODE_MIXED,
+                UTF_8.name()
+        );
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("username", fullName);
+        properties.put("activation_code", activationCode);
+
+        Context context = new Context();
+        context.setVariables(properties);
+
+        ClassPathResource logoImage = new ClassPathResource("static/images/ntg-logo.png");
+        helper.addInline("logoImage", logoImage);
+
+        helper.setFrom("madel25810@gmail.com");
+        helper.setTo(to);
+        helper.setSubject("Reset Password");
+
+        String template = templateEngine.process("forget_password", context);
+        helper.setText(template, true);
+        mailSender.send(mimeMessage);
+    }
+}
+
