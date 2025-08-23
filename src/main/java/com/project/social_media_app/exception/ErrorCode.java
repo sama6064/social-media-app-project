@@ -30,11 +30,12 @@ public enum ErrorCode {
     NOTIFICATION_NOT_FOUND("NOTIFICATION_NOT_FOUND","Notification Not Found", NOT_FOUND),
     LIKE_CONFLICT("LIKE_CONFLICT","like conflict", CONFLICT),
     JWT_NOT_VALID("JWT_NOT_VALID","access token not valid", UNAUTHORIZED),
-    MAXIMUM_UPLOAD_SIZE_INVALID("MAXIMUM_UPLOAD_SIZE_INVALID","Maximum upload size is 1048576 bytes", BAD_REQUEST),
+    MAXIMUM_UPLOAD_SIZE_INVALID("MAXIMUM_UPLOAD_SIZE_INVALID","Maximum upload size is 10MB", BAD_REQUEST),
     IMAGE_DELETE_FAILED("IMAGE_DELETE_FAILED","Image delete failed or already image was deleted", INTERNAL_SERVER_ERROR),
     FORGET_PASSWORD_SENDING_OTP_FAILED("FORGET_PASSWORD_SENDING_OTP_FAILED","failed to send otp to your account",INTERNAL_SERVER_ERROR),
     OTP_TOKEN_INVALID("OTP_TOKEN_INVALID","invalid token send it again!!",INTERNAL_SERVER_ERROR),
-    EMPTY_FEED_FOR_USER("EMPTY_FEED_FOR_USER","Follow Friends To see their Posts",NOT_FOUND);
+    EMPTY_FEED_FOR_USER("EMPTY_FEED_FOR_USER","Follow Friends To see their Posts",NOT_FOUND),
+    IMAGE_TYPE_NOT_SUPPORTED("IMAGE_TYPE_NOT_SUPPORTED","Image type not supported. Allowed types: JPG, JPEG, PNG, BMP, WEBP, SVG", BAD_REQUEST);
 
     private final String code;
     private final String defaultMessage;

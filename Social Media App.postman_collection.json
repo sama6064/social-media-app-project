@@ -56,7 +56,7 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTcxMDUzOSwiZXhwIjoxNzU1Nzk2OTM5fQ.fOAGOOrc9MBvRKHmdlD76Ozm0GZlOr_gT-eaBj1S8r0",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU5MTYwNjEsImV4cCI6MTc1NjAwMjQ2MX0.edFTVoW3ck_GS3vanckI8cihahCxFV2sy4ZbOFIy-zw",
 											"type": "string"
 										}
 									]
@@ -86,7 +86,7 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTcxMDUzOSwiZXhwIjoxNzU1Nzk2OTM5fQ.fOAGOOrc9MBvRKHmdlD76Ozm0GZlOr_gT-eaBj1S8r0",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU5MTYwNjEsImV4cCI6MTc1NjAwMjQ2MX0.edFTVoW3ck_GS3vanckI8cihahCxFV2sy4ZbOFIy-zw",
 											"type": "string"
 										}
 									]
@@ -126,7 +126,7 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU5MTYwNjEsImV4cCI6MTc1NjAwMjQ2MX0.edFTVoW3ck_GS3vanckI8cihahCxFV2sy4ZbOFIy-zw",
 											"type": "string"
 										}
 									]
@@ -139,7 +139,7 @@
 										{
 											"key": "file",
 											"type": "file",
-											"src": "/C:/Users/Mohamed ELBestawy/Desktop/founding-titan-attack-on-titan-final-season-part-3-4k-wallpaper-uhdpaper.com-914@1@j.jpg"
+											"src": "/C:/Users/Mohamed ELBestawy/Downloads/AOT.jpg"
 										}
 									]
 								},
@@ -167,7 +167,7 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU2MTIyOTAsImV4cCI6MTc1NTY5ODY5MH0.hWfMgbMUbMQou3sOab8XnGEE3FQTcr45paCwZMBxdMY",
+											"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU5MTYwNjEsImV4cCI6MTc1NjAwMjQ2MX0.edFTVoW3ck_GS3vanckI8cihahCxFV2sy4ZbOFIy-zw",
 											"type": "string"
 										}
 									]
@@ -209,7 +209,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"firstName\":\"ahmed\",\r\n    \"lastName\":\"ade\",\r\n    \"bio\": \"java backend developersa\",\r\n    \"birthDate\":\"2002-05-08\"\r\n}",
+							"raw": "{\r\n    \"firstName\":\"ahmed\",\r\n    \"lastName\":\"ade\",\r\n    \"bio\": \"java backend developersa\",\r\n    \"birthDate\":\"2001-09-08\",\r\n    \"gender\":\"MALE\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -473,6 +473,45 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "find-all-basic-users-with-pagination",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoic2FtYUBnbWFpbC5jb20iLCJpYXQiOjE3NTU5MTU1NjAsImV4cCI6MTc1NjAwMTk2MH0.G4csDJVI046e6RB_7_KTKnqCb1g00453KAyGLCzrYe8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/users/all/pagination?page=0&size=20",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"users",
+								"all",
+								"pagination"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -570,7 +609,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\":\"rg838836@gmail.com\"\r\n}",
+							"raw": "{\r\n    \"username\":\"madelwork2023@gmail.com\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1154,13 +1193,23 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/posts/feed",
+							"raw": "{{baseURL}}/posts/feed?page=0&size=20",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"posts",
 								"feed"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
 							]
 						}
 					},
