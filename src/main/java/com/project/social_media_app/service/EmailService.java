@@ -1,11 +1,10 @@
 package com.project.social_media_app.service;
 
-import jakarta.mail.MessagingException;
+import java.util.concurrent.CompletableFuture;
 
 public interface EmailService {
-     void sendEmail(
+    CompletableFuture<String> sendEmail(
             String to,
             String fullName,
-            String activationCode
-    ) throws MessagingException;
+            String activationCode);
 }

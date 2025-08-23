@@ -7,7 +7,9 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserForPostResponse {
+public class UserBasicInfoResponse {
     private Long userId;
+    private String username;
     private String fullName;
+    private Long userProfileImageId;
 }

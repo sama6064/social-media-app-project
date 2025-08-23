@@ -1,11 +1,8 @@
 package com.project.social_media_app.utils;
 
-import com.project.social_media_app.dto.request.PostAddRequest;
-import com.project.social_media_app.dto.request.PostUpdateRequest;
+import com.project.social_media_app.dto.request.PostRequest;
 import com.project.social_media_app.dto.response.PostImageDetailsResponse;
 import com.project.social_media_app.dto.response.PostResponse;
-import com.project.social_media_app.dto.response.UserForPostResponse;
-import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
 import com.project.social_media_app.model.Post;
@@ -29,7 +26,7 @@ public class PostMapper {
     private final UserMapper userMapper;
 
 
-    public void mergePostInfo(Post post, PostUpdateRequest request) {
+    public void mergePostInfo(Post post, PostRequest request) {
         if (StringUtils.isNotBlank(
                 request.getContent())
                 && !post.getContent().equals(request.getContent())) {
@@ -38,7 +35,7 @@ public class PostMapper {
     }
 
     // 🟢 PostAddRequest -> Post
-    public Post toEntity(PostAddRequest request, Long userId) {
+    public Post toEntity(PostRequest request, Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(()
                         -> new BusinessException(ErrorCode.USER_NOT_FOUND, userId));
@@ -50,18 +47,12 @@ public class PostMapper {
 
     // 🟢 Post -> PostGetResponse
     public PostResponse toResponse(Post post) {
-        UserResponseDto userResponseDto = userMapper.toDtoResponse(post.getUser());
-        UserForPostResponse userForPostResponse =
-                UserForPostResponse.builder()
-                        .userId(userResponseDto.getUserId())
-                        .fullName(userResponseDto.getFullName())
-                        .build();
         return PostResponse.builder()
                 .id(post.getId())
                 .content(post.getContent())
                 .creationDate(post.getCreatedAt())
                 .lastModifiedDate(post.getLastModifiedDate())
-                .user(userForPostResponse)
+                .user(userMapper.toBasicInfoDto(post.getUser()))
                 .totalLikes(likeRepository.countByPostId(post.getId()))
                 .totalComments(commentRepository.countByPostId(post.getId()))
                 .isILiked(likeRepository.existsByPostIdAndUserId(post.getId(), userMapper.getAuthenticatedUser().getId()))

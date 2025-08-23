@@ -23,6 +23,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.concurrent.CompletableFuture;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -77,7 +79,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     @Override
     @Transactional
-    public ResetPasswordResponse forgetPassword(ForgetPasswordRequest request) throws MessagingException {
+    public ResetPasswordResponse forgetPassword(ForgetPasswordRequest request) {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User Not Found"));
         OtpToken token = otpTokenRepository.findByUserId(user.getId())
@@ -86,9 +88,18 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         token.setUser(user);
         token.setUsed(false);
         OtpToken savedNewToken = otpTokenRepository.save(token);
-        emailService.sendEmail(
+        // Send Email Using @Async
+        CompletableFuture<String> emailFuture = emailService.sendEmail(
                 user.getUsername(), user.getFullName(),
                 token.getToken());
+        // using join() to force wait -> will not continue the method without finishing this thread task
+        emailFuture.whenComplete((result, ex) -> {
+            if (ex != null) {
+                log.error("Email failed: {}", ex.getMessage()); // خطأ
+            } else {
+                log.info("Email succeeded: {}", result); // نجاح
+            }
+        });
         return ResetPasswordResponse.builder()
                 .message("Otp Sent Successfully")
                 .username(savedNewToken.getUser().getUsername())

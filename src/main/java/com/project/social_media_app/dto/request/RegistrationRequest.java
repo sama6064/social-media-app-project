@@ -24,9 +24,9 @@ public class RegistrationRequest {
     private String lastName;
 
     @NotBlank(message = "VALIDATION.REGISTRATION.USERNAME.NOT_BLANK")
+    @Size(min = 1, max = 40, message = "VALIDATION.REGISTRATION.USERNAME.SIZE")
     @Pattern(regexp = "^[A-Za-z0-9_]+@[A-Za-z.-]+\\.[A-Za-z]{2,}$"
             , message = "VALIDATION.REGISTRATION.USERNAME.NOT_FORMATED {mohamed@ntg.com}")
-    @Size(min = 1, max = 40, message = "VALIDATION.REGISTRATION.USERNAME.SIZE")
     private String username;
 
 //    @NotBlank(message = "VALIDATION.REGISTRATION.PHONE.NOT_BLANK")
@@ -51,9 +51,17 @@ public class RegistrationRequest {
     @Size(min = 8, max = 50, message = "VALIDATION.REGISTRATION.PASSWORD.SIZE")
     private String confirmPassword;
 
-    @NotNull(message = "VALIDATION.REGISTRATION.GENDER.NOT_NULL {MUST BE (MALE,FEMALE)}")
+    @NotNull(message = "VALIDATION.REGISTRATION.GENDER.NOT_NULL")
+    @Pattern(regexp = "^(?i)(MALE|FEMALE)$",
+            message = "VALIDATION.REGISTRATION.GENDER.INVALID {MUST BE (MALE, FEMALE)}")
     private Gender gender;
 
+    @NotNull(message = "VALIDATION.BIRTHDATE.NOT_NULL")
+    @Pattern(regexp = "^(19\\d{2}|200[0-9]|201[0-6])-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            message = "VALIDATION.BIRTHDATE.INVALID {Must be born before 2017 and valid date}")
+    private String birthDate;
 
-    private LocalDate birthDate;
+    public LocalDate getBirthDate() {
+        return LocalDate.parse(this.birthDate);
+    }
 }

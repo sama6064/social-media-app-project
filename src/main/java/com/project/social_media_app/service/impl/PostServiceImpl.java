@@ -1,7 +1,6 @@
 package com.project.social_media_app.service.impl;
 
-import com.project.social_media_app.dto.request.PostAddRequest;
-import com.project.social_media_app.dto.request.PostUpdateRequest;
+import com.project.social_media_app.dto.request.PostRequest;
 import com.project.social_media_app.dto.response.PostResponse;
 import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
@@ -29,7 +28,7 @@ public class PostServiceImpl implements PostService {
 
 
     @Override
-    public PostResponse createPost(PostAddRequest request, Long userId){
+    public PostResponse createPost(PostRequest request, Long userId){
         Post post = postMapper.toEntity(request,userId);
         Post savedPost = postRepository.save(post);
         return postMapper.toResponse(savedPost);
@@ -64,7 +63,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public PostResponse updatePostById(PostUpdateRequest request, Long postId, Long userId) {
+    public PostResponse updatePostById(PostRequest request, Long postId, Long userId) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.POST_NOT_FOUND));
         checkIfUserExists(userId);

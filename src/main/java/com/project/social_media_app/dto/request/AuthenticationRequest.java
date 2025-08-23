@@ -11,7 +11,7 @@ import lombok.*;
 @Builder
 public class AuthenticationRequest {
     @NotBlank(message = "VALIDATION.AUTHENTICATION.EMAIL.NOT_BLANK")
-    @Email(message = "VALIDATION.AUTHENTICATION.EMAIL.NOT_FORMAT {mohamed@gmail.com} ")
+    @Email(message = "VALIDATION.AUTHENTICATION.EMAIL.NOT_FORMAT {mohamed@gmail.com}")
     private String username;
     @NotBlank(message = "VALIDATION.AUTHENTICATION.PASSWORD.NOT_BLANK")
     private String password;

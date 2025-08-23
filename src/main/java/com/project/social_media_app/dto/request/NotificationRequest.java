@@ -13,7 +13,7 @@ import lombok.*;
 public class NotificationRequest {
     private User recipient;
     private User sender;
-    private NotificationType type; // FOLLOW, LIKE, COMMENT
+    private NotificationType type;
     private String message;
     private boolean read = false;
     private Post post;

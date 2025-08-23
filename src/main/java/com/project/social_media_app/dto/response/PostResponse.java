@@ -15,7 +15,7 @@ public class PostResponse {
     private String content;
     private Integer totalLikes;
     private Integer totalComments;
-    private UserForPostResponse user;
+    private UserBasicInfoResponse user;
 //    @Deprecated
 //    private Long userId;
     private LocalDateTime creationDate;

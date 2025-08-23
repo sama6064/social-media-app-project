@@ -3,11 +3,14 @@ package com.project.social_media_app.controller;
 import com.project.social_media_app.dto.request.ChangePasswordRequest;
 import com.project.social_media_app.dto.request.ProfileUpdateRequest;
 import com.project.social_media_app.dto.response.DeleteAccountResponse;
+import com.project.social_media_app.dto.response.UserBasicInfoResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.service.UserService;
 import com.project.social_media_app.utils.UserMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -87,5 +90,14 @@ public class UserController {
     @GetMapping("/all")
     public ResponseEntity<List<UserResponseDto>> findAll() {
         return ResponseEntity.ok(userService.findAll());
+    }
+
+    @GetMapping("all/pagination")
+    public ResponseEntity<List<UserBasicInfoResponse>> getRandomUsers(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        List<UserBasicInfoResponse> users = userService.findAllWithPagination(pageable);
+        return ResponseEntity.ok(users);
     }
 }

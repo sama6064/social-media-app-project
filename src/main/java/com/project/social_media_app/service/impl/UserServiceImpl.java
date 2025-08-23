@@ -4,6 +4,7 @@ package com.project.social_media_app.service.impl;
 import com.project.social_media_app.dto.request.ChangePasswordRequest;
 import com.project.social_media_app.dto.request.ProfileUpdateRequest;
 import com.project.social_media_app.dto.response.DeleteAccountResponse;
+import com.project.social_media_app.dto.response.UserBasicInfoResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
@@ -14,9 +15,10 @@ import com.project.social_media_app.service.FollowService;
 import com.project.social_media_app.service.UserService;
 import com.project.social_media_app.utils.ImageMapper;
 import com.project.social_media_app.utils.UserMapper;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
@@ -25,7 +27,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.net.http.HttpHeaders;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -169,5 +170,11 @@ public class UserServiceImpl implements UserService {
         }
         final User user = (User) authentication.getPrincipal();
         return user.getId();
+    }
+
+    @Override
+    public List<UserBasicInfoResponse> findAllWithPagination(Pageable pageable){
+        Page<User> userPage = userRepository.findAll(pageable);
+        return userMapper.toBasicInfoDto(userPage.getContent());
     }
 }
