@@ -31,13 +31,13 @@ public class NotificationServiceImpl implements NotificationService {
 
     @Override
     public List<NotificationResponse> getUnreadNotificationsByUserId(Long userId) {
-        List<Notification> notifications = notificationRepository.findAllByRecipientIdAndReadFalse(userId);
+        List<Notification> notifications = notificationRepository.findAllByRecipientIdAndReadFalseOrderByCreatedAtDesc(userId);
         return notificationMapper.toResponses(notifications);
     }
 
     @Override
     public List<NotificationResponse> getAllNotifications(Long userId) {
-        List<Notification> notifications = notificationRepository.findAllByRecipientId(userId);
+        List<Notification> notifications = notificationRepository.findAllByRecipientIdOrderByCreatedAtDesc(userId);
         return notificationMapper.toResponses(notifications);
     }
 

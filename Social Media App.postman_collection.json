@@ -552,7 +552,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"username\":\"sama@gmail.com\",\r\n    \"password\":\"@Mohamed123456\"\r\n}\r\n\r\n// {\r\n//     \"username\":\"rawan1@gmail.com\",\r\n//     \"password\":\"@Mohamed123456\"\r\n// }",
+							"raw": "// {\r\n//     \"username\":\"sama@gmail.com\",\r\n//     \"password\":\"@Mohamed123456\"\r\n// }\r\n\r\n{\r\n    \"username\":\"rawan1@gmail.com\",\r\n    \"password\":\"@Mohamed123456\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1544,6 +1544,97 @@
 									"key": "commentId",
 									"value": "4"
 								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "notification",
+			"item": [
+				{
+					"name": "find-all-my-notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTkyMTEzNywiZXhwIjoxNzU2MDA3NTM3fQ.4nD2vHDrqIxknZK6b5j87Yn0pU5cZ18Gr3g5MV5b-Y0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/notifications/all",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"notifications",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "find-all-my-unread-notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTkyMTEzNywiZXhwIjoxNzU2MDA3NTM3fQ.4nD2vHDrqIxknZK6b5j87Yn0pU5cZ18Gr3g5MV5b-Y0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/notifications/all/unread",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"notifications",
+								"all",
+								"unread"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "read-my-notification",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoicmF3YW4xQGdtYWlsLmNvbSIsImlhdCI6MTc1NTkyMTEzNywiZXhwIjoxNzU2MDA3NTM3fQ.4nD2vHDrqIxknZK6b5j87Yn0pU5cZ18Gr3g5MV5b-Y0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/notifications/read/{notificationId}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"notifications",
+								"read",
+								"{notificationId}"
 							]
 						}
 					},

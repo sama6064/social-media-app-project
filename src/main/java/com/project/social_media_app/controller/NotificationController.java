@@ -26,13 +26,13 @@ public class NotificationController {
     }
 
     // ✅ 2. رجّع الإشعارات اللي لسه متقريتش
-    @GetMapping("/unread")
+    @GetMapping("/all/unread")
     public ResponseEntity<List<NotificationResponse>> getUnreadNotifications(Authentication principle) {
         return ResponseEntity.ok(notificationService.getUnreadNotificationsByUserId(userMapper.principleToUserId(principle)));
     }
 
     // ✅ 3. علم إشعار كمقروء
-    @PutMapping("/{notificationId}/read")
+    @PostMapping("/read/{notificationId}")
     public ResponseEntity<Void> markAsRead(@PathVariable Long notificationId) {
         notificationService.markAsRead(notificationId);
         return ResponseEntity.ok().build();
