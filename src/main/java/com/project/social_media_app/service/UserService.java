@@ -21,7 +21,7 @@ public interface UserService extends UserDetailsService {
     void unDeleteAccount(Long userId);
 
     List<UserResponseDto> findAll();
-    List<UserResponseDto> findByUsernameOrFullName(String query);
+    List<UserResponseDto> findByUsernameOrFullName(String keyword);
 
     UserResponseDto findUserInfoById(Long id);
     UserResponseDto findByUsername(String username);

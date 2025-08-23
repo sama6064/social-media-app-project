@@ -8,11 +8,9 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 
-public interface PostRepository extends JpaRepository<Post,Long> {
+public interface PostRepository extends JpaRepository<Post, Long> {
     List<Post> findAllByUserId(Long userId);
 
-//    @Query("SELECT p FROM Post p " +
-//            "WHERE p.user.id IN (SELECT f.following.id FROM Follows f WHERE f.follower.id = :userId)")
     @Query("SELECT p FROM Post p " +
             "JOIN Follows f ON p.user.id = f.following.id " +
             "WHERE f.follower.id = :userId " +

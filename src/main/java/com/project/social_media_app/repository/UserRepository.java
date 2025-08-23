@@ -28,11 +28,11 @@ public interface UserRepository extends JpaRepository<User,Long> {
     // JPQL
         @Query("""
            SELECT DISTINCT u FROM User u
-           WHERE LOWER(u.username) LIKE LOWER(CONCAT('%', :value, '%'))
-              OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :value, '%'))
-              OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :value, '%'))
+           WHERE LOWER(u.username) LIKE LOWER(CONCAT('%', :keyword, '%'))
+              OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :keyword, '%'))
+              OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :keyword, '%'))
            """)
-        List<User>findByFullNameOrUsername (@Param("value") String value);
+        List<User>findByFullNameOrUsername (@Param("keyword") String keyword);
 
 
 }

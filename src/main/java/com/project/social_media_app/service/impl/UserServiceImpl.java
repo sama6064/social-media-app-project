@@ -126,8 +126,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<UserResponseDto> findByUsernameOrFullName(String value) {
-        return userRepository.findByFullNameOrUsername(value)
+    public List<UserResponseDto> findByUsernameOrFullName(String keyword) {
+        return userRepository.findByFullNameOrUsername(keyword)
                 .stream()
                 .map(u -> {
                     UserResponseDto dto = userMapper.toDtoResponse(u);
