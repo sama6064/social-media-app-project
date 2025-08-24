@@ -108,7 +108,6 @@ public class ApplicationExceptionHandler {
     }
 
 
-
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ErrorResponse> handleException(final MaxUploadSizeExceededException ex) {
         log.debug(ex.getMessage(), ex);

@@ -37,18 +37,11 @@ public class UserController {
     @PatchMapping("/me/password")
     public ResponseEntity<Void> changePassword(
             @RequestBody @Valid final ChangePasswordRequest request,
-            final Authentication principle
-    ) {
+            final Authentication principle) {
         this.userService.changePassword(request, userMapper.principleToUserId(principle));
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * @ResponseStatus (code = HttpStatus.NO_CONTENT)->  body is important as I want message , date of delete , date of restoreUntil
-     * "message": "Deleted Successfully",
-     * "deletedAt": "Date",
-     * "restoreUntil": "Date"
-     */
     @DeleteMapping("/me")
     public ResponseEntity<DeleteAccountResponse> deleteAccount(final Authentication principle) {
         DeleteAccountResponse response = userService.deleteAccount(userMapper.principleToUserId(principle));
@@ -61,9 +54,6 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * Returns a list of users matching username, firstName, or lastName.
-     */
     @GetMapping("/search")
     public ResponseEntity<List<UserResponseDto>> searchUsers(@RequestParam String keyword) {
         List<UserResponseDto> results = userService.findByUsernameOrFullName(keyword);

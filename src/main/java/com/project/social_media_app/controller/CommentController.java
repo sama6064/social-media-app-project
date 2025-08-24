@@ -20,22 +20,19 @@ public class CommentController {
     private final CommentService commentService;
     private final UserMapper userMapper;
 
-    // 1️⃣ إضافة كومنت على بوست
     @PostMapping("/add")
     public ResponseEntity<CommentResponse> addComment(
             Authentication principle,
             @RequestParam Long postId,
             @Valid @RequestBody CommentRequest request) {
-        return ResponseEntity.ok(commentService.addComment(userMapper.principleToUserId(principle), request,postId));
+        return ResponseEntity.ok(commentService.addComment(userMapper.principleToUserId(principle), request, postId));
     }
 
-    // 2️⃣ جلب كل الكومنتات لبوست معين
     @GetMapping("/by-post")
     public ResponseEntity<List<CommentResponse>> getCommentsByPost(@RequestParam Long postId) {
         return ResponseEntity.ok(commentService.getCommentsByPost(postId));
     }
 
-    // 4️⃣ تعديل كومنت
     @PutMapping("/update")
     public ResponseEntity<CommentResponse> updateComment(
             @RequestParam Long commentId,
@@ -44,7 +41,6 @@ public class CommentController {
         return ResponseEntity.ok(commentService.updateComment(commentId, request));
     }
 
-    // 5️⃣ حذف كومنت
     @DeleteMapping("/delete")
     public ResponseEntity<Void> deleteComment(@RequestParam Long commentId) {
         commentService.deleteComment(commentId);

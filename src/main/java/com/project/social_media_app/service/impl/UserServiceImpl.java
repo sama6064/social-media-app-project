@@ -10,7 +10,6 @@ import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
 import com.project.social_media_app.model.User;
 import com.project.social_media_app.repository.UserRepository;
-import com.project.social_media_app.security.JwtService;
 import com.project.social_media_app.service.FollowService;
 import com.project.social_media_app.service.UserService;
 import com.project.social_media_app.utils.ImageMapper;
@@ -40,7 +39,6 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
     private final ImageMapper imageMapper;
     private final FollowService followService;
-    private final JwtService jwtService;
 
     @Override
     public User loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -97,7 +95,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void unDeleteAccount(Long userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(()-> new BusinessException(ErrorCode.USER_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
         if (!user.isDeleted()) {
             throw new BusinessException(ErrorCode.USER_ALREADY_ACTIVE);
         }
@@ -173,7 +171,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<UserBasicInfoResponse> findAllWithPagination(Pageable pageable){
+    public List<UserBasicInfoResponse> findAllWithPagination(Pageable pageable) {
         Page<User> userPage = userRepository.findAll(pageable);
         return userMapper.toBasicInfoDto(userPage.getContent());
     }

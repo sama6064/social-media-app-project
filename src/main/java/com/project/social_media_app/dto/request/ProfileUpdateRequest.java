@@ -1,7 +1,6 @@
 package com.project.social_media_app.dto.request;
 
 import com.project.social_media_app.model.common.Gender;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
@@ -28,14 +27,24 @@ public class ProfileUpdateRequest {
             message = "VALIDATION.BIRTHDATE.INVALID {Must be born before 2017 and valid date},{Formated (yyyy-mm-dd)}")
     private String birthDate;
 
-    @Pattern(regexp = "^(?i)(MALE|FEMALE)$",
+    @Pattern(regexp = "^(?i)(MALE|FEMALE|male|female)$",
             message = "VALIDATION.REGISTRATION.GENDER.INVALID {MUST BE (MALE, FEMALE)}")
-    private Gender gender;
+    private String gender;
 
     public LocalDate getBirthDate() {
         if (this.birthDate == null) {
             return null;
         }
         return LocalDate.parse(this.birthDate);
+    }
+
+    public Gender getGender() {
+        Gender eGender;
+        if (this.gender.equalsIgnoreCase("MALE")) {
+            eGender = Gender.MALE;
+        } else {
+            eGender = Gender.FEMALE;
+        }
+        return eGender;
     }
 }

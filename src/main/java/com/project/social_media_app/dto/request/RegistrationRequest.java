@@ -29,14 +29,6 @@ public class RegistrationRequest {
             , message = "VALIDATION.REGISTRATION.USERNAME.NOT_FORMATED {mohamed@ntg.com}")
     private String username;
 
-//    @NotBlank(message = "VALIDATION.REGISTRATION.PHONE.NOT_BLANK")
-//    // only 10 -> 13 digits
-//    @Pattern(
-//            regexp = "^\\+?[0-9]{10,13}$",
-//            message = "VALIDATION.REGISTRATION.PHONE.FORMAT\n {+201147513145}"
-//    )
-//    private String phoneNumber;
-
     @NotBlank(message = "VALIDATION.REGISTRATION.PASSWORD.NOT_BLANK")
     @Size(min = 8, max = 50, message = "VALIDATION.REGISTRATION.PASSWORD.SIZE")
     @Pattern(
@@ -52,9 +44,9 @@ public class RegistrationRequest {
     private String confirmPassword;
 
     @NotNull(message = "VALIDATION.REGISTRATION.GENDER.NOT_NULL")
-    @Pattern(regexp = "^(?i)(MALE|FEMALE)$",
+    @Pattern(regexp = "^(?i)(MALE|FEMALE|male|female)$",
             message = "VALIDATION.REGISTRATION.GENDER.INVALID {MUST BE (MALE, FEMALE)}")
-    private Gender gender;
+    private String gender;
 
     @NotNull(message = "VALIDATION.BIRTHDATE.NOT_NULL")
     @Pattern(regexp = "^(19\\d{2}|200[0-9]|201[0-6])-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
@@ -63,5 +55,14 @@ public class RegistrationRequest {
 
     public LocalDate getBirthDate() {
         return LocalDate.parse(this.birthDate);
+    }
+    public Gender getGender(){
+        Gender eGender;
+        if (this.gender.equalsIgnoreCase("MALE")) {
+            eGender=Gender.MALE;
+        }else {
+            eGender=Gender.FEMALE;
+        }
+        return eGender;
     }
 }

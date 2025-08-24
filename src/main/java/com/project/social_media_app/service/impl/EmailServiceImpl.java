@@ -1,7 +1,5 @@
 package com.project.social_media_app.service.impl;
 
-import com.project.social_media_app.exception.BusinessException;
-import com.project.social_media_app.exception.ErrorCode;
 import com.project.social_media_app.service.EmailService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;

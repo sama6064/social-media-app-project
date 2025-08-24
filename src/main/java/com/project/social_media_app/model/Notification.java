@@ -24,30 +24,24 @@ public class Notification extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "notification_id_seq")
     private Long id;
 
-    // المستخدم اللي هيستلم الإشعار
     @ManyToOne
     @JoinColumn(name = "recipient_id", nullable = false)
     private User recipient;
 
-    // المستخدم اللي سبب الإشعار (مثلاً اللي عمل Like أو Comment)
     @ManyToOne
     @JoinColumn(name = "sender_id", nullable = false)
     private User sender;
 
-    // نوع الإشعار
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private NotificationType type; // FOLLOW, LIKE, COMMENT
+    private NotificationType type;
 
-    // رسالة الإشعار
     @Column(nullable = false)
     private String message;
 
-    // هل الإشعار اتقرأ؟
     @Column(nullable = false)
     private boolean read = false;
 
-    // لو الإشعار متعلق بـ Post
     @ManyToOne
     @JoinColumn(name = "post_id")
     private Post post;

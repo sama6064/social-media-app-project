@@ -15,7 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @EnableScheduling
 public class BeansConfig {
     @Bean
-    public AuditorAware<Long> auditorAware(){
+    public AuditorAware<Long> auditorAware() {
         return new ApplicationAuditorAware();
     }
 

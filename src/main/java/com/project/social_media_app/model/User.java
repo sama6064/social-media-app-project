@@ -47,7 +47,7 @@ public class User extends BaseEntity implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
-    @OneToOne(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
     private OtpToken otpToken;
 
     @OneToOne(mappedBy = "user", fetch = FetchType.LAZY,
@@ -57,20 +57,16 @@ public class User extends BaseEntity implements UserDetails {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Post> posts = new ArrayList<>();
 
-    // Comments that I did
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Comment> comments = new ArrayList<>();
 
-    // Likes that I did
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Like> likes = new ArrayList<>();
 
-    // who I follow .....
-    @OneToMany(mappedBy = "follower", cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToMany(mappedBy = "follower", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Follows> followingList = new ArrayList<>();
 
-    // who follows me
-    @OneToMany(mappedBy = "following", cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToMany(mappedBy = "following", cascade = CascadeType.ALL, orphanRemoval = true )
     private List<Follows> followersList = new ArrayList<>();
 
     @OneToMany(mappedBy = "recipient", cascade = CascadeType.ALL)
@@ -86,6 +82,4 @@ public class User extends BaseEntity implements UserDetails {
         return firstName + " " + lastName;
     }
 
-    //    @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL)
-//    private List<Notification> sentNotifications = new ArrayList<>();
 }

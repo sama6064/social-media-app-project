@@ -26,7 +26,6 @@ public class LikeController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // unlike post
     @DeleteMapping("/unlike")
     public ResponseEntity<Void> unlikePost(@RequestParam Long postId,
                                            Authentication principle) {
@@ -34,19 +33,16 @@ public class LikeController {
         return ResponseEntity.noContent().build();
     }
 
-    // count likes
     @GetMapping("/count")
     public ResponseEntity<Integer> countLikes(@RequestParam Long postId) {
         return ResponseEntity.ok(likeService.countLikes(postId));
     }
 
-    // get users who liked post
     @GetMapping("/users")
     public ResponseEntity<List<UserResponseDto>> getUsersWhoLikedPost(@RequestParam Long postId) {
         return ResponseEntity.ok(likeService.getUsersWhoLikedPost(postId));
     }
 
-    // check if user liked post
     @GetMapping("/is-i-liked")
     public ResponseEntity<Boolean> isPostLikedByUser(@RequestParam Long postId,
                                                      Authentication principle) {

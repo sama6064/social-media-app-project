@@ -2,13 +2,10 @@ package com.project.social_media_app.service.impl;
 
 import com.project.social_media_app.dto.response.PostImageDetailsResponse;
 import com.project.social_media_app.dto.response.PostImageResponse;
-import com.project.social_media_app.dto.response.UserImageResponse;
 import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
 import com.project.social_media_app.model.Post;
 import com.project.social_media_app.model.PostImage;
-import com.project.social_media_app.model.User;
-import com.project.social_media_app.model.UserImage;
 import com.project.social_media_app.repository.PostImageRepository;
 import com.project.social_media_app.repository.PostRepository;
 import com.project.social_media_app.service.PostImageService;
@@ -46,11 +43,11 @@ public class PostImageServiceImpl implements PostImageService {
 
 
     @Override
-    public List<PostImageDetailsResponse> savePostImages(List<MultipartFile> files, Long postId,Long userId) {
+    public List<PostImageDetailsResponse> savePostImages(List<MultipartFile> files, Long postId, Long userId) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.POST_NOT_FOUND));
-        if (!post.getUser().getId().equals(userId)){
-            throw new BusinessException(ErrorCode.BAD_CREDENTIALS,"You Can't put images in %s posts!"
+        if (!post.getUser().getId().equals(userId)) {
+            throw new BusinessException(ErrorCode.BAD_CREDENTIALS, "You Can't put images in %s posts!"
                     .formatted(post.getUser().getFullName()));
         }
         List<PostImageDetailsResponse> responses = new ArrayList<>();

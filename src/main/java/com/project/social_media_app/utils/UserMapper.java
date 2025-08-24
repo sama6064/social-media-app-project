@@ -55,8 +55,8 @@ public class UserMapper {
                 .build();
     }
 
-    public UserResponseDto toDtoResponse(User user){
-        return UserResponseDto.builder()
+    public UserResponseDto toDtoResponse(User user) {
+        UserResponseDto response = UserResponseDto.builder()
                 .userId(user.getId())
                 .bio(user.getBio())
                 .username(user.getUsername())
@@ -66,14 +66,21 @@ public class UserMapper {
                 .fullName(user.getFullName())
                 .gender(user.getGender())
                 .build();
+        if (!getAuthenticatedUser().getId().equals(user.getId())) {
+            boolean iFollowHim = followsRepository.existsByFollowerIdAndFollowingId(getAuthenticatedUser().getId(),user.getId());
+            response.setIFollowHim(iFollowHim);
+        }
+        return response;
     }
+
     public List<UserResponseDto> toDtoResponse(List<User> users) {
         return users.stream()
                 .map(this::toDtoResponse)
                 .toList();
     }
+
     public UserBasicInfoResponse toBasicInfoDto(User user) {
-        UserBasicInfoResponse response =  UserBasicInfoResponse.builder()
+        UserBasicInfoResponse response = UserBasicInfoResponse.builder()
                 .userId(user.getId())
                 .username(user.getUsername())
                 .fullName(user.getFullName())
@@ -83,15 +90,17 @@ public class UserMapper {
         }
         return response;
     }
+
     public List<UserBasicInfoResponse> toBasicInfoDto(List<User> users) {
         return users.stream()
                 .map(this::toBasicInfoDto)
                 .toList();
     }
 
-    public Long principleToUserId(Authentication principle){
+    public Long principleToUserId(Authentication principle) {
         return ((User) principle.getPrincipal()).getId();
     }
+
     public User getAuthenticatedUser() {
         return (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
     }

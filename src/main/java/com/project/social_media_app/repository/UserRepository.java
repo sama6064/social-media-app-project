@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-public interface UserRepository extends JpaRepository<User,Long> {
+public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByUsername(String username);
 
@@ -25,14 +25,13 @@ public interface UserRepository extends JpaRepository<User,Long> {
     @Query("DELETE FROM User u WHERE u.isDeleted = true AND u.deletionDate <= :expirationDate")
     int deleteAllExpiredAccounts(LocalDate expirationDate);
 
-    // JPQL
-        @Query("""
-           SELECT DISTINCT u FROM User u
-           WHERE LOWER(u.username) LIKE LOWER(CONCAT('%', :keyword, '%'))
-              OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :keyword, '%'))
-              OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :keyword, '%'))
-           """)
-        List<User>findByFullNameOrUsername (@Param("keyword") String keyword);
+    @Query("""
+            SELECT DISTINCT u FROM User u
+            WHERE LOWER(u.username) LIKE LOWER(CONCAT('%', :keyword, '%'))
+               OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :keyword, '%'))
+               OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            """)
+    List<User> findByFullNameOrUsername(@Param("keyword") String keyword);
 
 
 }

@@ -29,11 +29,10 @@ public class CommentServiceImpl implements CommentService {
     private final UserMapper userMapper;
 
     @Override
-    public CommentResponse addComment(Long userId, CommentRequest request,Long postId) {
-        Comment comment = commentMapper.toEntity(userId, request,postId);
+    public CommentResponse addComment(Long userId, CommentRequest request, Long postId) {
+        Comment comment = commentMapper.toEntity(userId, request, postId);
         Comment savedComment = commentRepository.save(comment);
-        // Send Notification
-        notificationService.commentNotificationRequest(userId,postId);
+        notificationService.commentNotificationRequest(userId, postId);
         return commentMapper.toResponse(savedComment);
     }
 
@@ -54,7 +53,7 @@ public class CommentServiceImpl implements CommentService {
         if (!comment.getUser().getId().equals(userMapper.getAuthenticatedUser().getId())) {
             throw new BusinessException(ErrorCode.BAD_CREDENTIALS,
                     "Updating Comment Not Allowed For You " +
-                    "(Only comment owner)");
+                            "(Only comment owner)");
         }
         comment.setContent(request.getContent());
         commentRepository.save(comment);
@@ -67,7 +66,7 @@ public class CommentServiceImpl implements CommentService {
                 .orElseThrow(() -> new BusinessException(ErrorCode.COMMENT_NOT_FOUND));
         Long authenticatedUserId = userMapper.getAuthenticatedUser().getId();
         if (!comment.getUser().getId().equals(authenticatedUserId) &&
-            !comment.getPost().getUser().getId().equals(authenticatedUserId)) {
+                !comment.getPost().getUser().getId().equals(authenticatedUserId)) {
             throw new BusinessException(ErrorCode.BAD_CREDENTIALS,
                     "Deleting Comment Not Allowed For You " +
                             "(Only comment owner or post owner can delete)");

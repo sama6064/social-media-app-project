@@ -3,8 +3,6 @@ package com.project.social_media_app.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
-
 @Getter
 @Setter
 @AllArgsConstructor
@@ -32,12 +30,10 @@ public class Follows {
     private Long id;
 
 
-    // الشخص اللي بيعمل Follow
     @ManyToOne
     @JoinColumn(name = "follower_id", nullable = false)
     private User follower;
 
-    // الشخص اللي بيتعمله Follow
     @ManyToOne
     @JoinColumn(name = "following_id", nullable = false)
     private User following;

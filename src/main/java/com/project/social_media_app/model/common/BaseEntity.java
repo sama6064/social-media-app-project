@@ -3,7 +3,6 @@ package com.project.social_media_app.model.common;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,7 +18,6 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @MappedSuperclass
-//@SuperBuilder
 @EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
 
@@ -31,12 +29,4 @@ public abstract class BaseEntity {
     @Column(name = "last_modified_date", insertable = false)
     private LocalDateTime lastModifiedDate;
 
-
-//    @CreatedBy
-//    @Column(name = "created_by",updatable = false,nullable = false)
-//    private String createdBy;
-//
-//    @LastModifiedBy
-//    @Column(name = "last_modified_by",insertable = false)
-//    private String lastModifiedBy;
 }

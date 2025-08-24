@@ -11,7 +11,6 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
@@ -55,7 +54,7 @@ public class JwtService {
         if (isTokenExpired(token)) {
             throw new BusinessException(ErrorCode.JWT_NOT_VALID);
         }
-        if (!username.equals(expectedUsername)){
+        if (!username.equals(expectedUsername)) {
             throw new BusinessException(ErrorCode.BAD_CREDENTIALS);
         }
         return true;

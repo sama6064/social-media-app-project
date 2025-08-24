@@ -2,11 +2,9 @@ package com.project.social_media_app.controller;
 
 import com.project.social_media_app.dto.response.PostImageDetailsResponse;
 import com.project.social_media_app.dto.response.PostImageResponse;
-import com.project.social_media_app.model.PostImage;
 import com.project.social_media_app.service.PostImageService;
 import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -41,7 +39,7 @@ public class PostImageController {
             @RequestParam List<MultipartFile> files,
             @RequestParam Long postId,
             Authentication principle) {
-        List<PostImageDetailsResponse> responses = postImageService.savePostImages(files, postId,userMapper.principleToUserId(principle));
+        List<PostImageDetailsResponse> responses = postImageService.savePostImages(files, postId, userMapper.principleToUserId(principle));
         return ResponseEntity.status(CREATED).body(responses);
     }
 }

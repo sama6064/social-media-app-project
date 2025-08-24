@@ -93,14 +93,14 @@ public class NotificationServiceImpl implements NotificationService {
 
     @Override
     public void FollowNotificationRequest(User myUser, User targetUser) {
-            String message = myUser.getFullName() + " Followed You ";
-            NotificationRequest notificationRequest = NotificationRequest.builder()
-                    .recipient(targetUser)
-                    .sender(myUser)
-                    .type(NotificationType.FOLLOW)
-                    .message(message)
-                    .build();
-            this.createNotification(notificationRequest);
+        String message = myUser.getFullName() + " Followed You ";
+        NotificationRequest notificationRequest = NotificationRequest.builder()
+                .recipient(targetUser)
+                .sender(myUser)
+                .type(NotificationType.FOLLOW)
+                .message(message)
+                .build();
+        this.createNotification(notificationRequest);
     }
 }
 

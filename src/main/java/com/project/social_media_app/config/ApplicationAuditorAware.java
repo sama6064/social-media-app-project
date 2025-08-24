@@ -16,7 +16,7 @@ public class ApplicationAuditorAware implements AuditorAware<Long> {
     public Optional<Long> getCurrentAuditor() {
         final Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated()
-                || authentication instanceof AnonymousAuthenticationToken){
+                || authentication instanceof AnonymousAuthenticationToken) {
             return Optional.empty();
         }
         final User user = (User) authentication.getPrincipal();

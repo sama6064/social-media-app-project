@@ -12,7 +12,6 @@ import com.project.social_media_app.service.UserService;
 import com.project.social_media_app.utils.ImageMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -53,9 +52,8 @@ public class UserImageServiceImpl implements UserImageService {
     @Override
     public void deleteImageByUserId(Long userId) {
         UserImage image = userImageRepository.findByUserId(userId)
-                        .orElseThrow(()-> new BusinessException(ErrorCode.IMAGE_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(ErrorCode.IMAGE_NOT_FOUND));
         User user = image.getUser();
-        // orphan removal will delete it
         user.setUserImage(null);
         if (userImageRepository.findByUserId(userId).isPresent()) {
             throw new BusinessException(ErrorCode.IMAGE_DELETE_FAILED);
@@ -87,7 +85,7 @@ public class UserImageServiceImpl implements UserImageService {
     }
 
     @Override
-    public UserImageDetailsResponse updateImageByUserId(MultipartFile file, Long userId){
+    public UserImageDetailsResponse updateImageByUserId(MultipartFile file, Long userId) {
         if (file.getContentType() == null || !ALLOWED_IMAGE_TYPES.contains(file.getContentType())) {
             throw new BusinessException(ErrorCode.IMAGE_TYPE_NOT_SUPPORTED);
         }

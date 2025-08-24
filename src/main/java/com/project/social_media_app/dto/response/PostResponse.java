@@ -16,8 +16,6 @@ public class PostResponse {
     private Integer totalLikes;
     private Integer totalComments;
     private UserBasicInfoResponse user;
-//    @Deprecated
-//    private Long userId;
     private LocalDateTime creationDate;
     private LocalDateTime lastModifiedDate;
     private List<PostImageDetailsResponse> images;

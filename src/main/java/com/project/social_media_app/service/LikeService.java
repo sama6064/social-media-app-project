@@ -10,13 +10,10 @@ public interface LikeService {
 
     void unlikePost(Long postId, Long userId);
 
-    // يجيب عدد اللايكات
     Integer countLikes(Long postId);
 
-    // يجيب الناس اللي عملوا لايك
     List<UserResponseDto> getUsersWhoLikedPost(Long postId);
 
-    // يتأكد إذا يوزر عامل لايك
     boolean isPostLikedByUser(Long postId, Long userId);
 }
 

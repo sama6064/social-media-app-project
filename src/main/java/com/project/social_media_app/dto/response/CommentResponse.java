@@ -2,7 +2,6 @@ package com.project.social_media_app.dto.response;
 
 import lombok.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter

@@ -34,7 +34,6 @@ public class PostMapper {
         }
     }
 
-    // 🟢 PostAddRequest -> Post
     public Post toEntity(PostRequest request, Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(()
@@ -45,7 +44,6 @@ public class PostMapper {
                 .build();
     }
 
-    // 🟢 Post -> PostGetResponse
     public PostResponse toResponse(Post post) {
         return PostResponse.builder()
                 .id(post.getId())

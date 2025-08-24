@@ -51,11 +51,11 @@ public class JwtFilter extends OncePerRequestFilter {
             }
             if (this.jwtService.isTokenValid(jwt, userDetails.getUsername())) {
                 final UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        userDetails,null,new ArrayList<>());
+                        userDetails, null, new ArrayList<>());
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }
         }
-        filterChain.doFilter(request,response);
+        filterChain.doFilter(request, response);
     }
 }

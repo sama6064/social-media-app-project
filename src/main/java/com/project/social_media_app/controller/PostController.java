@@ -57,8 +57,8 @@ public class PostController {
             @Valid
             @RequestBody PostRequest request,
             @RequestParam Long postId,
-            Authentication principle){
-        PostResponse response = postService.updatePostById(request,postId,userMapper.principleToUserId(principle));
+            Authentication principle) {
+        PostResponse response = postService.updatePostById(request, postId, userMapper.principleToUserId(principle));
         return ResponseEntity.ok(response);
     }
 

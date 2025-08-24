@@ -10,7 +10,6 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 @Entity
-//مقدرش اعمل لايك ع بوست مرتين بسبب unique
 @Table(
         name = "likes",
         uniqueConstraints = @UniqueConstraint(columnNames = {"post_id", "user_id"})
@@ -29,7 +28,7 @@ public class Like extends BaseEntity {
     )
     private Long id;
 
-    @ManyToOne(cascade = {CascadeType.MERGE,CascadeType.PERSIST,CascadeType.REFRESH,CascadeType.DETACH})
+    @ManyToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH, CascadeType.DETACH})
     @JoinColumn(name = "post_id", nullable = false)
     private Post post;
 

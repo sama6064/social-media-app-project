@@ -13,7 +13,6 @@ import com.project.social_media_app.security.JwtService;
 import com.project.social_media_app.service.AuthenticationService;
 import com.project.social_media_app.service.EmailService;
 import com.project.social_media_app.utils.UserMapper;
-import jakarta.mail.MessagingException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -92,12 +91,11 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         CompletableFuture<String> emailFuture = emailService.sendEmail(
                 user.getUsername(), user.getFullName(),
                 token.getToken());
-        // using join() to force wait -> will not continue the method without finishing this thread task
         emailFuture.whenComplete((result, ex) -> {
             if (ex != null) {
-                log.error("Email failed: {}", ex.getMessage()); // خطأ
+                log.error("Email failed: {}", ex.getMessage());
             } else {
-                log.info("Email succeeded: {}", result); // نجاح
+                log.info("Email succeeded: {}", result);
             }
         });
         return ResetPasswordResponse.builder()
@@ -108,7 +106,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     @Transactional
     @Override
-    public ResetPasswordResponse resetPassword(ResetPasswordRequest request){
+    public ResetPasswordResponse resetPassword(ResetPasswordRequest request) {
         OtpToken savedToken = otpTokenRepository.findByToken(request.getOtp())
                 .orElseThrow(() -> new BusinessException(ErrorCode.OTP_TOKEN_INVALID));
         if (!savedToken.isValid()) {

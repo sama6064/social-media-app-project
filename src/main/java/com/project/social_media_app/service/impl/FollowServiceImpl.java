@@ -13,7 +13,6 @@ import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -75,7 +74,7 @@ public class FollowServiceImpl implements FollowService {
                 .following(target)
                 .build();
         followsRepository.save(follow);
-        notificationService.FollowNotificationRequest(me,target);
+        notificationService.FollowNotificationRequest(me, target);
     }
 
     @Override

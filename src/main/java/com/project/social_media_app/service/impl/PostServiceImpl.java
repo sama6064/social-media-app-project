@@ -26,13 +26,13 @@ public class PostServiceImpl implements PostService {
     private final PostMapper postMapper;
 
 
-
     @Override
-    public PostResponse createPost(PostRequest request, Long userId){
-        Post post = postMapper.toEntity(request,userId);
+    public PostResponse createPost(PostRequest request, Long userId) {
+        Post post = postMapper.toEntity(request, userId);
         Post savedPost = postRepository.save(post);
         return postMapper.toResponse(savedPost);
     }
+
     @Override
     public List<PostResponse> getAllPosts() {
         return postMapper.toResponse(postRepository.findAll());
@@ -70,7 +70,7 @@ public class PostServiceImpl implements PostService {
         if (!post.getUser().getId().equals(userId)) {
             throw new BusinessException(ErrorCode.UNAUTHORIZED_ACTION);
         }
-        postMapper.mergePostInfo(post,request);
+        postMapper.mergePostInfo(post, request);
         Post savedPost = postRepository.save(post);
         return postMapper.toResponse(savedPost);
     }

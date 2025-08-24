@@ -20,6 +20,5 @@ public interface PostService {
 
     PostResponse updatePostById(PostRequest request, Long postId, Long userId);
 
-
     List<PostResponse> getFeed(Long userId, Pageable pageable);
 }

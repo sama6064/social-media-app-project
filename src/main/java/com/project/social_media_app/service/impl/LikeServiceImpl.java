@@ -30,13 +30,12 @@ public class LikeServiceImpl implements LikeService {
 
     @Override
     public LikeResponse likePost(Long postId, Long userId) {
-        // لو اليوزر عمل لايك قبل كدا
         if (likeRepository.existsByPostIdAndUserId(postId, userId)) {
             throw new BusinessException(ErrorCode.LIKE_CONFLICT, "User already liked this post");
         }
         Like like = likeMapper.toEntity(postId, userId);
         likeRepository.save(like);
-        notificationService.likeNotificationRequest(userId,postId);
+        notificationService.likeNotificationRequest(userId, postId);
         return likeMapper.toResponse(like);
     }
 

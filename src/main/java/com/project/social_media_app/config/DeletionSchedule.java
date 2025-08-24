@@ -15,10 +15,6 @@ import java.time.LocalDate;
 public class DeletionSchedule {
     private final UserRepository userRepository;
 
-    /**
-     * Deletion will be at 3:00 AM everyday
-     * As fewer users online, so deleting accounts won’t slow down the system
-     */
     @Scheduled(cron = "0 0 3 * * *")
     @Transactional
     public void deleteExpiredAccounts() {
@@ -28,6 +24,6 @@ public class DeletionSchedule {
             log.info("No Deleted Accounts Today");
             return;
         }
-        log.info("Deleted " + countOfDeletedAccount + " expired accounts.");
+        log.info("Deleted {} expired accounts.", countOfDeletedAccount);
     }
 }
