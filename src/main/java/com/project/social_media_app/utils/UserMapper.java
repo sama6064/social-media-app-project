@@ -20,6 +20,7 @@ import java.util.List;
 public class UserMapper {
     private final PasswordEncoder passwordEncoder;
     private final FollowsRepository followsRepository;
+    private final ImageMapper imageMapper;
 
     public void mergeUserInfo(User user, ProfileUpdateRequest request) {
         if (StringUtils.isNotBlank(
@@ -58,7 +59,6 @@ public class UserMapper {
     public UserResponseDto toDtoResponse(User user) {
         UserResponseDto response = UserResponseDto.builder()
                 .userId(user.getId())
-                .bio(user.getBio())
                 .username(user.getUsername())
                 .birthDate(user.getBirthDate())
                 .countOfFollowing(followsRepository.countByFollowerId(user.getId()))
@@ -66,9 +66,15 @@ public class UserMapper {
                 .fullName(user.getFullName())
                 .gender(user.getGender())
                 .build();
+        if (user.getBio() != null) {
+            response.setBio(user.getBio());
+        }
         if (!getAuthenticatedUser().getId().equals(user.getId())) {
             boolean iFollowHim = followsRepository.existsByFollowerIdAndFollowingId(getAuthenticatedUser().getId(),user.getId());
             response.setIFollowHim(iFollowHim);
+        }
+        if (user.getUserImage() != null) {
+            response.setProfileImage(imageMapper.imageToDto(user.getUserImage()));
         }
         return response;
     }

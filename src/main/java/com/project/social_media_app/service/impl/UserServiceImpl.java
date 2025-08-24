@@ -19,7 +19,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -138,25 +137,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserResponseDto> findAll() {
-        List<User> users = userRepository.findAll();
-        return users.stream()
-                .map(u -> {
-                    UserResponseDto dto = userMapper.toDtoResponse(u);
-                    if (u.getUserImage() != null) {
-                        dto.setProfileImage(imageMapper.imageToDto(u.getUserImage()));
-                    }
-                    return dto;
-                }).toList();
+        return userMapper.toDtoResponse(userRepository.findAll());
     }
 
     @Override
     public UserResponseDto findByUsername(String username) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found with username: " + username));
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND,"",username));
         UserResponseDto dto = userMapper.toDtoResponse(user);
-        if (user.getUserImage() != null) {
-            dto.setProfileImage(imageMapper.imageToDto(user.getUserImage()));
-        }
         return dto;
     }
 
@@ -164,7 +152,7 @@ public class UserServiceImpl implements UserService {
         final Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated()
                 || authentication instanceof AnonymousAuthenticationToken) {
-            throw new BadCredentialsException("You have to Login");
+            throw new BusinessException(ErrorCode.BAD_CREDENTIALS, "You have to Login");
         }
         final User user = (User) authentication.getPrincipal();
         return user.getId();
