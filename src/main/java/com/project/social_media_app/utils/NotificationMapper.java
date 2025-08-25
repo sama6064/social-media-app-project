@@ -2,10 +2,7 @@ package com.project.social_media_app.utils;
 
 import com.project.social_media_app.dto.request.NotificationRequest;
 import com.project.social_media_app.dto.response.NotificationResponse;
-import com.project.social_media_app.exception.BusinessException;
-import com.project.social_media_app.exception.ErrorCode;
 import com.project.social_media_app.model.Notification;
-import com.project.social_media_app.model.User;
 import com.project.social_media_app.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -33,7 +30,7 @@ public class NotificationMapper {
         return response;
     }
 
-    public List<NotificationResponse> toResponses(List<Notification> notifications) {
+    public List<NotificationResponse> toResponse(List<Notification> notifications) {
         return notifications.stream()
                 .map(this::toResponse)
                 .toList();

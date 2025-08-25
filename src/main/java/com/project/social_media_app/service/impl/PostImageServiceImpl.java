@@ -62,6 +62,8 @@ public class PostImageServiceImpl implements PostImageService {
                 PostImage saved = postImageRepository.save(postImage);
 
                 PostImageDetailsResponse imageDetailsResponse = imageMapper.imageToDto(saved);
+                saved.setDownloadUrl(imageDetailsResponse.getDownloadUrl());
+                postImageRepository.save(saved);
                 responses.add(imageDetailsResponse);
             } catch (IOException | SQLException e) {
                 throw new RuntimeException(e.getMessage());

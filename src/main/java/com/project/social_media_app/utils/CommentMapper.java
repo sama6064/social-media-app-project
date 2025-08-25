@@ -31,7 +31,7 @@ public class CommentMapper {
                 .build();
     }
 
-    public List<CommentResponse> toResponses(List<Comment> comments) {
+    public List<CommentResponse> toResponse(List<Comment> comments) {
         return comments.stream()
                 .map(this::toResponse)
                 .toList();

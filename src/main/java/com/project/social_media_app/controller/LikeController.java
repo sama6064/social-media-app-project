@@ -1,6 +1,7 @@
 package com.project.social_media_app.controller;
 
 import com.project.social_media_app.dto.response.LikeResponse;
+import com.project.social_media_app.dto.response.UserBasicInfoResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.service.LikeService;
 import com.project.social_media_app.utils.UserMapper;
@@ -39,7 +40,7 @@ public class LikeController {
     }
 
     @GetMapping("/users")
-    public ResponseEntity<List<UserResponseDto>> getUsersWhoLikedPost(@RequestParam Long postId) {
+    public ResponseEntity<List<UserBasicInfoResponse>> getUsersWhoLikedPost(@RequestParam Long postId) {
         return ResponseEntity.ok(likeService.getUsersWhoLikedPost(postId));
     }
 

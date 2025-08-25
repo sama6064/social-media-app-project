@@ -143,9 +143,8 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDto findByUsername(String username) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND,"",username));
-        UserResponseDto dto = userMapper.toDtoResponse(user);
-        return dto;
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND,username));
+        return userMapper.toDtoResponse(user);
     }
 
     private Long getAuthenticatedUser() {

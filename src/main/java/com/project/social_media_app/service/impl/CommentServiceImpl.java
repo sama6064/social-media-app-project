@@ -41,7 +41,7 @@ public class CommentServiceImpl implements CommentService {
         if (!postRepository.existsById(postId)) {
             throw new BusinessException(ErrorCode.POST_NOT_FOUND);
         }
-        return commentMapper.toResponses(commentRepository.findByPostIdOrderByCreatedAtDesc(postId));
+        return commentMapper.toResponse(commentRepository.findByPostIdOrderByCreatedAtDesc(postId));
     }
 
 

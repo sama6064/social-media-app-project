@@ -76,8 +76,9 @@ public class UserImageServiceImpl implements UserImageService {
                     .build();
 
             userImageRepository.save(image);
-
             userImageDetailsResponse = imageMapper.imageToDto(image);
+            image.setDownloadUrl(userImageDetailsResponse.getDownloadUrl());
+            userImageRepository.save(image);
         } catch (IOException | SQLException e) {
             throw new BusinessException(ErrorCode.UPLOAD_IMAGE_FAILED);
         }

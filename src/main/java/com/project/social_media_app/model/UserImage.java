@@ -23,6 +23,7 @@ public class UserImage extends BaseEntity {
     private Long id;
     private String fileName;
     private String fileType;
+    private String downloadUrl;
 
     @Lob
     private Blob image;

@@ -11,5 +11,5 @@ public class UserBasicInfoResponse {
     private Long userId;
     private String username;
     private String fullName;
-    private Long userProfileImageId;
+    private UserImageDetailsResponse userProfileImage;
 }

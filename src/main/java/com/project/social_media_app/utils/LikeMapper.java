@@ -28,12 +28,6 @@ public class LikeMapper {
                 .build();
     }
 
-    public List<LikeResponse> toResponses(List<Like> likes) {
-        return likes.stream()
-                .map(this::toResponse)
-                .toList();
-    }
-
     public Like toEntity(Long postId, Long userId) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.POST_NOT_FOUND));

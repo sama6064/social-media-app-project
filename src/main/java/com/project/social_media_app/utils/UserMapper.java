@@ -3,6 +3,7 @@ package com.project.social_media_app.utils;
 import com.project.social_media_app.dto.request.ProfileUpdateRequest;
 import com.project.social_media_app.dto.request.RegistrationRequest;
 import com.project.social_media_app.dto.response.UserBasicInfoResponse;
+import com.project.social_media_app.dto.response.UserImageDetailsResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.model.User;
 import com.project.social_media_app.repository.FollowsRepository;
@@ -91,8 +92,9 @@ public class UserMapper {
                 .username(user.getUsername())
                 .fullName(user.getFullName())
                 .build();
+
         if (user.getUserImage() != null) {
-            response.setUserProfileImageId(user.getUserImage().getId());
+            response.setUserProfileImage(imageMapper.imageToDto(user.getUserImage()));
         }
         return response;
     }

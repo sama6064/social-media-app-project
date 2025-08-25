@@ -25,9 +25,9 @@ public class PostImageController {
     private final PostImageService postImageService;
     private final UserMapper userMapper;
 
-    @GetMapping("/image")
-    public ResponseEntity<Resource> downloadImage(@RequestParam Long imageId) throws SQLException {
-        PostImageResponse response = postImageService.findById(imageId);
+    @GetMapping("/image/{id}")
+    public ResponseEntity<Resource> downloadImage(@PathVariable Long id) throws SQLException {
+        PostImageResponse response = postImageService.findById(id);
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(response.getPostImage().getFileType()))
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + response.getPostImage().getFileName() + "\"")

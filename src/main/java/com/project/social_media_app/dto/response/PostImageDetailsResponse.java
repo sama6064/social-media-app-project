@@ -10,6 +10,6 @@ import lombok.*;
 public class PostImageDetailsResponse {
     private Long imageId;
     private String imageName;
-    private Long postId;
+    private String downloadUrl;
 }
 

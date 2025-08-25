@@ -1,6 +1,7 @@
 package com.project.social_media_app.service.impl;
 
 import com.project.social_media_app.dto.response.LikeResponse;
+import com.project.social_media_app.dto.response.UserBasicInfoResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
@@ -52,12 +53,12 @@ public class LikeServiceImpl implements LikeService {
     }
 
     @Override
-    public List<UserResponseDto> getUsersWhoLikedPost(Long postId) {
+    public List<UserBasicInfoResponse> getUsersWhoLikedPost(Long postId) {
         List<User> users = likeRepository.findByPostId(postId)
                 .stream()
                 .map(Like::getUser)
                 .toList();
-        return userMapper.toDtoResponse(users);
+        return userMapper.toBasicInfoDto(users);
     }
 
     @Override

@@ -10,5 +10,5 @@ import lombok.*;
 public class UserImageDetailsResponse {
     private Long imageId;
     private String imageName;
-    private Long userId;
+    private String downloadUrl;
 }

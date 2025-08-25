@@ -24,6 +24,7 @@ public class PostMapper {
     private final LikeRepository likeRepository;
     private final CommentRepository commentRepository;
     private final UserMapper userMapper;
+    private final ImageMapper imageMapper;
 
 
     public void mergePostInfo(Post post, PostRequest request) {
@@ -45,7 +46,7 @@ public class PostMapper {
     }
 
     public PostResponse toResponse(Post post) {
-        return PostResponse.builder()
+        PostResponse response =  PostResponse.builder()
                 .id(post.getId())
                 .content(post.getContent())
                 .creationDate(post.getCreatedAt())
@@ -54,13 +55,11 @@ public class PostMapper {
                 .totalLikes(likeRepository.countByPostId(post.getId()))
                 .totalComments(commentRepository.countByPostId(post.getId()))
                 .isILiked(likeRepository.existsByPostIdAndUserId(post.getId(), userMapper.getAuthenticatedUser().getId()))
-                .images(post.getPostImages() == null ? List.of() :
-                        post.getPostImages().stream()
-                                .map(img ->
-                                        new PostImageDetailsResponse(img.getId(),
-                                                img.getFileName(), post.getId()))
-                                .toList())
                 .build();
+        if (post.getPostImages() != null) {
+            response.setImages(imageMapper.imageToDto(post.getPostImages()));
+        }
+        return response;
     }
 
     public List<PostResponse> toResponse(List<Post> posts) {
