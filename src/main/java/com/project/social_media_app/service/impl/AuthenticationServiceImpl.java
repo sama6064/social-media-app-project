@@ -80,7 +80,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Transactional
     public ResetPasswordResponse forgetPassword(ForgetPasswordRequest request) {
         User user = userRepository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new RuntimeException("User Not Found"));
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
         OtpToken token = otpTokenRepository.findByUserId(user.getId())
                 .orElseGet(OtpToken::new);
         token.setToken(generateOtp());

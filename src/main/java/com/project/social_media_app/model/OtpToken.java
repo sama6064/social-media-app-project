@@ -34,11 +34,16 @@ public class OtpToken extends BaseEntity {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+
     @PrePersist
     protected void onPrePersist() {
         if (this.expiresAt == null) {
             this.expiresAt = LocalDateTime.now().plusMinutes(5);
         }
+    }
+    @PreUpdate
+    protected void onPreUpdate() {
+        this.expiresAt = LocalDateTime.now().plusMinutes(5);
     }
 
     public boolean isValid() {
@@ -49,4 +54,5 @@ public class OtpToken extends BaseEntity {
     public void markAsUsed() {
         this.used = true;
     }
+
 }
