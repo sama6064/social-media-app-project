@@ -1,16 +1,20 @@
 package com.project.social_media_app.service.impl;
 
 import com.project.social_media_app.dto.request.CommentRequest;
+import com.project.social_media_app.dto.request.NotificationRequest;
 import com.project.social_media_app.dto.response.CommentResponse;
 import com.project.social_media_app.exception.BusinessException;
 import com.project.social_media_app.exception.ErrorCode;
 import com.project.social_media_app.model.Comment;
+import com.project.social_media_app.model.Post;
+import com.project.social_media_app.model.User;
+import com.project.social_media_app.model.common.NotificationType;
 import com.project.social_media_app.repository.CommentRepository;
 import com.project.social_media_app.repository.PostRepository;
+import com.project.social_media_app.repository.UserRepository;
 import com.project.social_media_app.service.CommentService;
 import com.project.social_media_app.service.NotificationService;
 import com.project.social_media_app.utils.CommentMapper;
-import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,16 +27,36 @@ import java.util.List;
 public class CommentServiceImpl implements CommentService {
 
     private final CommentRepository commentRepository;
+    private final UserRepository userRepository;
     private final PostRepository postRepository;
     private final NotificationService notificationService;
     private final CommentMapper commentMapper;
-    private final UserMapper userMapper;
 
     @Override
-    public CommentResponse addComment(Long userId, CommentRequest request, Long postId) {
-        Comment comment = commentMapper.toEntity(userId, request, postId);
+    public CommentResponse addComment(Long userId, CommentRequest request) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
+        Post post = postRepository.findById(request.getPostId())
+                .orElseThrow(() -> new BusinessException(ErrorCode.POST_NOT_FOUND));
+
+        Comment comment = new Comment();
+        comment.setContent(request.getContent());
+        comment.setUser(user);
+        comment.setPost(post);
         Comment savedComment = commentRepository.save(comment);
-        notificationService.commentNotificationRequest(userId, postId);
+
+        // Send Notification
+        if (!post.getUser().getId().equals(userId)) {
+            String message = user.getUsername() + " commented on your post: " + request.getContent();
+            NotificationRequest notificationRequest = NotificationRequest.builder()
+                    .recipient(post.getUser())
+                    .sender(user)
+                    .type(NotificationType.COMMENT)
+                    .message(message)
+                    .post(post)
+                    .build();
+            notificationService.createNotification(notificationRequest);
+        }
         return commentMapper.toResponse(savedComment);
     }
 
@@ -41,21 +65,15 @@ public class CommentServiceImpl implements CommentService {
         if (!postRepository.existsById(postId)) {
             throw new BusinessException(ErrorCode.POST_NOT_FOUND);
         }
-        return commentMapper.toResponse(commentRepository.findByPostIdOrderByCreatedAtDesc(postId));
+        return commentMapper.toResponses(commentRepository.findByPostId(postId));
     }
 
 
     @Override
-    public CommentResponse updateComment(Long commentId, CommentRequest request) {
+    public CommentResponse updateComment(Long commentId, String newContent) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.COMMENT_NOT_FOUND));
-
-        if (!comment.getUser().getId().equals(userMapper.getAuthenticatedUser().getId())) {
-            throw new BusinessException(ErrorCode.BAD_CREDENTIALS,
-                    "Updating Comment Not Allowed For You " +
-                            "(Only comment owner)");
-        }
-        comment.setContent(request.getContent());
+        comment.setContent(newContent);
         commentRepository.save(comment);
         return commentMapper.toResponse(comment);
     }
@@ -64,13 +82,6 @@ public class CommentServiceImpl implements CommentService {
     public void deleteComment(Long commentId) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.COMMENT_NOT_FOUND));
-        Long authenticatedUserId = userMapper.getAuthenticatedUser().getId();
-        if (!comment.getUser().getId().equals(authenticatedUserId) &&
-                !comment.getPost().getUser().getId().equals(authenticatedUserId)) {
-            throw new BusinessException(ErrorCode.BAD_CREDENTIALS,
-                    "Deleting Comment Not Allowed For You " +
-                            "(Only comment owner or post owner can delete)");
-        }
         commentRepository.delete(comment);
     }
 }

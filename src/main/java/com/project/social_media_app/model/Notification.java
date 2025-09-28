@@ -13,7 +13,6 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @Builder
 @Entity
 @Table(name = "notifications")
-@EntityListeners(AuditingEntityListener.class)
 public class Notification extends BaseEntity {
 
     @Id
@@ -31,6 +30,7 @@ public class Notification extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "sender_id", nullable = false)
     private User sender;
+
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

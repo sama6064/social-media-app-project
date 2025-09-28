@@ -15,9 +15,8 @@ public class PostResponse {
     private String content;
     private Integer totalLikes;
     private Integer totalComments;
-    private UserBasicInfoResponse user;
+    private Long userId;
     private LocalDateTime creationDate;
     private LocalDateTime lastModifiedDate;
     private List<PostImageDetailsResponse> images;
-    private boolean isILiked = false;
 }

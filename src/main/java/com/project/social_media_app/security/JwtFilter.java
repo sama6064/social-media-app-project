@@ -46,16 +46,16 @@ public class JwtFilter extends OncePerRequestFilter {
         username = this.jwtService.extractUsernameFromToken(jwt);
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             final User userDetails = this.userDetailsService.loadUserByUsername(username);
-            if (userDetails.isDeleted() && !request.getRequestURI().equals("/api/v1/users/me/restore")) {
+            if (userDetails.isDeleted()) {
                 throw new BusinessException(ErrorCode.USER_DELETED_EXCEPTION);
             }
             if (this.jwtService.isTokenValid(jwt, userDetails.getUsername())) {
                 final UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        userDetails, null, new ArrayList<>());
+                        userDetails,null,new ArrayList<>());
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }
         }
-        filterChain.doFilter(request, response);
+        filterChain.doFilter(request,response);
     }
 }

@@ -3,14 +3,12 @@ package com.project.social_media_app.controller;
 import com.project.social_media_app.dto.request.ChangePasswordRequest;
 import com.project.social_media_app.dto.request.ProfileUpdateRequest;
 import com.project.social_media_app.dto.response.DeleteAccountResponse;
-import com.project.social_media_app.dto.response.UserBasicInfoResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.service.UserService;
 import com.project.social_media_app.utils.UserMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -26,20 +24,21 @@ public class UserController {
     private final UserMapper userMapper;
 
     @PatchMapping("/me/profile")
-    public ResponseEntity<Void> updateProfileInfo(
+    @ResponseStatus(code = HttpStatus.NO_CONTENT)
+    public void updateProfileInfo(
             @RequestBody @Valid final ProfileUpdateRequest request,
             final Authentication principle
     ) {
         this.userService.updateProfileInfo(request, userMapper.principleToUserId(principle));
-        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/me/password")
-    public ResponseEntity<Void> changePassword(
+    @ResponseStatus(code = HttpStatus.NO_CONTENT)
+    public void changePassword(
             @RequestBody @Valid final ChangePasswordRequest request,
-            final Authentication principle) {
+            final Authentication principle
+    ) {
         this.userService.changePassword(request, userMapper.principleToUserId(principle));
-        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/me")
@@ -49,27 +48,21 @@ public class UserController {
     }
 
     @PostMapping("/me/restore")
-    public ResponseEntity<Void> restoreAccount(final Authentication principle) {
-        userService.unDeleteAccount(userMapper.principleToUserId(principle));
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<UserResponseDto> restoreAccount(final Authentication principle) {
+        UserResponseDto response = userService.unDeleteAccount(userMapper.principleToUserId(principle));
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<UserResponseDto>> searchUsers(@RequestParam String keyword) {
-        List<UserResponseDto> results = userService.findByUsernameOrFullName(keyword);
+    public ResponseEntity<List<UserResponseDto>> searchUsers(@RequestParam String value) {
+        List<UserResponseDto> results = userService.findByUsernameOrFullName(value);
         return ResponseEntity.ok(results);
-    }
-
-    @GetMapping("/me")
-    public ResponseEntity<UserResponseDto> findMe(final Authentication principle) {
-        UserResponseDto responseDto = userService.findUserInfoById(userMapper.principleToUserId(principle));
-        return ResponseEntity.ok(responseDto);
     }
 
     @GetMapping("id/{id}")
     public ResponseEntity<UserResponseDto> findById(@PathVariable Long id) {
-        UserResponseDto responseDto = userService.findUserInfoById(id);
-        return ResponseEntity.ok(responseDto);
+        UserResponseDto user = userService.findUserInfoById(id);
+        return ResponseEntity.ok(user);
     }
 
     @GetMapping("/username/{username}")
@@ -80,14 +73,5 @@ public class UserController {
     @GetMapping("/all")
     public ResponseEntity<List<UserResponseDto>> findAll() {
         return ResponseEntity.ok(userService.findAll());
-    }
-
-    @GetMapping("all/pagination")
-    public ResponseEntity<List<UserBasicInfoResponse>> getRandomUsers(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        List<UserBasicInfoResponse> users = userService.findAllWithPagination(pageable);
-        return ResponseEntity.ok(users);
     }
 }

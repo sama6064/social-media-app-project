@@ -19,11 +19,10 @@ public class PostImage extends BaseEntity {
             sequenceName = "image_id_seq",
             allocationSize = 1
     )
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "image_id_seq")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE , generator = "image_id_seq")
     private Long id;
     private String fileName;
     private String fileType;
-    private String downloadUrl;
 
     @Lob
     private Blob image;

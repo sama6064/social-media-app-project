@@ -24,6 +24,6 @@ public class DeletionSchedule {
             log.info("No Deleted Accounts Today");
             return;
         }
-        log.info("Deleted {} expired accounts.", countOfDeletedAccount);
+        log.info("Deleted " + countOfDeletedAccount + " expired accounts.");
     }
 }

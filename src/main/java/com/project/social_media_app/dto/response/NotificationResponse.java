@@ -1,5 +1,7 @@
 package com.project.social_media_app.dto.response;
 
+import com.project.social_media_app.model.Post;
+import com.project.social_media_app.model.User;
 import com.project.social_media_app.model.common.NotificationType;
 import lombok.*;
 

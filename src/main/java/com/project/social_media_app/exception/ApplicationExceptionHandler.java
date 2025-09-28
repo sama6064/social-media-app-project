@@ -1,6 +1,5 @@
 package com.project.social_media_app.exception;
 
-import jakarta.mail.MessagingException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,12 +9,9 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.FieldError;
-import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -107,46 +103,6 @@ public class ApplicationExceptionHandler {
                 .body(body);
     }
 
-
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<ErrorResponse> handleException(final MaxUploadSizeExceededException ex) {
-        log.debug(ex.getMessage(), ex);
-        final ErrorResponse body = ErrorResponse.builder()
-                .code(MAXIMUM_UPLOAD_SIZE_INVALID.getCode())
-                .message(MAXIMUM_UPLOAD_SIZE_INVALID.getDefaultMessage())
-                .build();
-        return new ResponseEntity<>(body, MAXIMUM_UPLOAD_SIZE_INVALID.getStatus());
-    }
-
-    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    public ResponseEntity<ErrorResponse> handleException(final HttpRequestMethodNotSupportedException ex) {
-        log.debug(ex.getMessage(), ex);
-        final ErrorResponse body = ErrorResponse.builder()
-                .code("HTTP_REQUEST_METHOD_NOT_SUPPORTED")
-                .message(ex.getMessage())
-                .build();
-        return new ResponseEntity<>(body, BAD_REQUEST);
-    }
-
-    @ExceptionHandler(MessagingException.class)
-    public ResponseEntity<ErrorResponse> handleException(final MessagingException ex) {
-        log.debug(ex.getMessage(), ex);
-        final ErrorResponse body = ErrorResponse.builder()
-                .code(FORGET_PASSWORD_SENDING_OTP_FAILED.getCode())
-                .message(FORGET_PASSWORD_SENDING_OTP_FAILED.getDefaultMessage())
-                .build();
-        return new ResponseEntity<>(body, FORGET_PASSWORD_SENDING_OTP_FAILED.getStatus());
-    }
-
-    @ExceptionHandler(MissingServletRequestParameterException.class)
-    public ResponseEntity<ErrorResponse> handleException(final MissingServletRequestParameterException ex) {
-        log.debug(ex.getMessage(), ex);
-        final ErrorResponse body = ErrorResponse.builder()
-                .code("MISSING_REQUEST_PARAMETERS")
-                .message(ex.getMessage())
-                .build();
-        return new ResponseEntity<>(body, BAD_REQUEST);
-    }
 
 
     @ExceptionHandler(Exception.class)

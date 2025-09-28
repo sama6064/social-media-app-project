@@ -1,6 +1,7 @@
 package com.project.social_media_app.controller;
 
 import com.project.social_media_app.dto.response.NotificationResponse;
+import com.project.social_media_app.service.LikeService;
 import com.project.social_media_app.service.NotificationService;
 import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
@@ -23,12 +24,12 @@ public class NotificationController {
         return ResponseEntity.ok(notificationService.getAllNotifications(userMapper.principleToUserId(principle)));
     }
 
-    @GetMapping("/all/unread")
+    @GetMapping("/unread")
     public ResponseEntity<List<NotificationResponse>> getUnreadNotifications(Authentication principle) {
         return ResponseEntity.ok(notificationService.getUnreadNotificationsByUserId(userMapper.principleToUserId(principle)));
     }
 
-    @PostMapping("/read/{notificationId}")
+    @PutMapping("/{notificationId}/read")
     public ResponseEntity<Void> markAsRead(@PathVariable Long notificationId) {
         notificationService.markAsRead(notificationId);
         return ResponseEntity.ok().build();

@@ -19,7 +19,7 @@ public class ErrorResponse {
     @NoArgsConstructor
     @Builder
     @ToString
-    public static class ValidationError {
+    public static class ValidationError{
         private String field;
         private String code;
         private String message;

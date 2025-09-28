@@ -1,10 +1,11 @@
 package com.project.social_media_app.controller;
 
 import com.project.social_media_app.dto.response.UserImageDetailsResponse;
-import com.project.social_media_app.dto.response.UserImageResponse;
+import com.project.social_media_app.model.UserImage;
 import com.project.social_media_app.service.UserImageService;
 import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -19,14 +20,14 @@ import static org.springframework.http.HttpStatus.CREATED;
 
 // TODO
 @RestController
-@RequestMapping("/users/images")
+@RequestMapping("/user/images")
 @RequiredArgsConstructor
 public class UserImageController {
     private final UserImageService userImageService;
     private final UserMapper userMapper;
 
 
-    @PostMapping("/me/upload")
+    @PostMapping("/upload")
     public ResponseEntity<UserImageDetailsResponse> saveProfileImage(@RequestParam MultipartFile file, Authentication principle) {
         UserImageDetailsResponse response =
                 userImageService.saveProfileImage(file, userMapper.principleToUserId(principle));
@@ -35,33 +36,23 @@ public class UserImageController {
 
     @GetMapping("/image")
     public ResponseEntity<Resource> downloadImage(@RequestParam Long userId) throws SQLException {
-        UserImageResponse response = userImageService.getImageByUserId(userId);
+        UserImage userImage = userImageService.getImageByUserId(userId);
+        ByteArrayResource resource = new ByteArrayResource(userImage.getImage().getBytes(1, (int) userImage.getImage().length()));
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(response.getUserImage().getFileType()))
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"" + response.getUserImage().getFileName() + "\"")
-                .body(response.getResource());
+                .contentType(MediaType.parseMediaType(userImage.getFileType()))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + userImage.getFileName() + "\"")
+                .body(resource);
     }
 
-    @GetMapping("/me/image")
-    public ResponseEntity<Resource> downloadImage(Authentication principle) throws SQLException {
-        UserImageResponse response = userImageService.getImageByUserId(userMapper.principleToUserId(principle));
-        return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(response.getUserImage().getFileType()))
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"" + response.getUserImage().getFileName() + "\"")
-                .body(response.getResource());
-    }
-
-    @PutMapping("/me/image/update")
+    @PutMapping("/image/update")
     public ResponseEntity<UserImageDetailsResponse> updateImage(Authentication principle,
-                                                                @RequestBody MultipartFile file) throws SQLException {
+                                                                @RequestBody MultipartFile file) {
         UserImageDetailsResponse response =
                 userImageService.updateImageByUserId(file, userMapper.principleToUserId(principle));
         return ResponseEntity.ok(response);
     }
 
-    @DeleteMapping("/me/image/delete")
+    @DeleteMapping("/image/delete")
     public ResponseEntity<String> deleteImage(Authentication principle) {
         userImageService.deleteImageByUserId(userMapper.principleToUserId(principle));
         return ResponseEntity.ok("Deleted Successfully");

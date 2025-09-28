@@ -24,6 +24,5 @@ public class ChangePasswordRequest {
                     {"Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character."}
                     """)
     private String newPassword;
-    @NotBlank(message = "VALIDATION.REGISTRATION.CONFIRM_PASSWORD.NOT_BLANK")
     private String confirmNewPassword;
 }

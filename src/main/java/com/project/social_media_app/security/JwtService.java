@@ -1,7 +1,5 @@
 package com.project.social_media_app.security;
 
-import com.project.social_media_app.exception.BusinessException;
-import com.project.social_media_app.exception.ErrorCode;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
@@ -10,6 +8,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
 
 import java.security.Key;
 import java.util.Date;
@@ -51,13 +50,7 @@ public class JwtService {
 
     public boolean isTokenValid(final String token, final String expectedUsername) {
         final String username = extractUsernameFromToken(token);
-        if (isTokenExpired(token)) {
-            throw new BusinessException(ErrorCode.JWT_NOT_VALID);
-        }
-        if (!username.equals(expectedUsername)) {
-            throw new BusinessException(ErrorCode.BAD_CREDENTIALS);
-        }
-        return true;
+        return username.equals(expectedUsername) && !isTokenExpired(token);
     }
 
     private boolean isTokenExpired(String token) {

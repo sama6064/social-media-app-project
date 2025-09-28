@@ -2,10 +2,8 @@ package com.project.social_media_app.controller;
 
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.service.FollowService;
-import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,12 +14,13 @@ import java.util.List;
 public class FollowController {
 
     private final FollowService followService;
-    private final UserMapper userMapper;
+
 
     @GetMapping("/{userId}/followers/count")
     public ResponseEntity<Integer> getFollowersCount(@PathVariable Long userId) {
         return ResponseEntity.ok(followService.getFollowersCount(userId));
     }
+
 
     @GetMapping("/{userId}/following/count")
     public ResponseEntity<Integer> getFollowingCount(@PathVariable Long userId) {
@@ -38,20 +37,20 @@ public class FollowController {
         return ResponseEntity.ok(followService.getFollowing(userId));
     }
 
-    @PostMapping("/follow/{targetId}")
-    public ResponseEntity<Void> followUser(Authentication principle, @PathVariable Long targetId) {
-        followService.followUser(userMapper.principleToUserId(principle), targetId);
+    @PostMapping("/{myId}/follow/{targetId}")
+    public ResponseEntity<Void> followUser(@PathVariable Long myId, @PathVariable Long targetId) {
+        followService.followUser(myId, targetId);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/unfollow/{targetId}")
-    public ResponseEntity<Void> unfollowUser(Authentication principle, @PathVariable Long targetId) {
-        followService.unfollowUser(userMapper.principleToUserId(principle), targetId);
+    @DeleteMapping("/{myId}/unfollow/{targetId}")
+    public ResponseEntity<Void> unfollowUser(@PathVariable Long myId, @PathVariable Long targetId) {
+        followService.unfollowUser(myId, targetId);
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/is-following/{targetId}")
-    public ResponseEntity<Boolean> isFollowing(Authentication principle, @PathVariable Long targetId) {
-        return ResponseEntity.ok(followService.isFollowing(userMapper.principleToUserId(principle), targetId));
+    @GetMapping("/{myId}/is-following/{targetId}")
+    public ResponseEntity<Boolean> isFollowing(@PathVariable Long myId, @PathVariable Long targetId) {
+        return ResponseEntity.ok(followService.isFollowing(myId, targetId));
     }
 }

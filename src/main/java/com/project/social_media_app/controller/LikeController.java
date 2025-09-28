@@ -1,7 +1,7 @@
 package com.project.social_media_app.controller;
 
+import com.project.social_media_app.dto.request.LikeRequest;
 import com.project.social_media_app.dto.response.LikeResponse;
-import com.project.social_media_app.dto.response.UserBasicInfoResponse;
 import com.project.social_media_app.dto.response.UserResponseDto;
 import com.project.social_media_app.service.LikeService;
 import com.project.social_media_app.utils.UserMapper;
@@ -14,39 +14,39 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/likes")
+@RequestMapping("/like")
 @RequiredArgsConstructor
 public class LikeController {
     private final LikeService likeService;
     private final UserMapper userMapper;
 
-    @PostMapping("/like")
-    public ResponseEntity<LikeResponse> likePost(@RequestParam Long postId,
+    @PostMapping
+    public ResponseEntity<LikeResponse> likePost(@RequestBody LikeRequest request,
                                                  Authentication principle) {
-        LikeResponse response = likeService.likePost(postId, userMapper.principleToUserId(principle));
+        LikeResponse response = likeService.likePost(request, userMapper.principleToUserId(principle));
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @DeleteMapping("/unlike")
-    public ResponseEntity<Void> unlikePost(@RequestParam Long postId,
+    @DeleteMapping
+    public ResponseEntity<Void> unlikePost(@RequestBody LikeRequest request,
                                            Authentication principle) {
-        likeService.unlikePost(postId, userMapper.principleToUserId(principle));
+        likeService.unlikePost(request, userMapper.principleToUserId(principle));
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/count")
-    public ResponseEntity<Integer> countLikes(@RequestParam Long postId) {
+    @GetMapping("/count/{postId}")
+    public ResponseEntity<Integer> countLikes(@PathVariable Long postId) {
         return ResponseEntity.ok(likeService.countLikes(postId));
     }
 
-    @GetMapping("/users")
-    public ResponseEntity<List<UserBasicInfoResponse>> getUsersWhoLikedPost(@RequestParam Long postId) {
+    @GetMapping("/users/{postId}")
+    public ResponseEntity<List<UserResponseDto>> getUsersWhoLikedPost(@PathVariable Long postId) {
         return ResponseEntity.ok(likeService.getUsersWhoLikedPost(postId));
     }
 
-    @GetMapping("/is-i-liked")
-    public ResponseEntity<Boolean> isPostLikedByUser(@RequestParam Long postId,
+    @GetMapping("/is-liked")
+    public ResponseEntity<Boolean> isPostLikedByUser(@RequestBody LikeRequest request,
                                                      Authentication principle) {
-        return ResponseEntity.ok(likeService.isPostLikedByUser(postId, userMapper.principleToUserId(principle)));
+        return ResponseEntity.ok(likeService.isPostLikedByUser(request, userMapper.principleToUserId(principle)));
     }
 }

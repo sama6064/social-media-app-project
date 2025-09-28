@@ -8,11 +8,11 @@ import com.project.social_media_app.model.User;
 import com.project.social_media_app.repository.FollowsRepository;
 import com.project.social_media_app.repository.UserRepository;
 import com.project.social_media_app.service.FollowService;
-import com.project.social_media_app.service.NotificationService;
 import com.project.social_media_app.utils.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -21,7 +21,6 @@ public class FollowServiceImpl implements FollowService {
     private final FollowsRepository followsRepository;
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-    private final NotificationService notificationService;
 
     @Override
     public Integer getFollowersCount(Long userId) {
@@ -74,17 +73,13 @@ public class FollowServiceImpl implements FollowService {
                 .following(target)
                 .build();
         followsRepository.save(follow);
-        notificationService.FollowNotificationRequest(me, target);
     }
 
     @Override
     public void unfollowUser(Long myId, Long targetId) {
         checkIfUserExists(myId);
         checkIfUserExists(targetId);
-        int deletedCount = followsRepository.deleteByFollowerIdAndFollowingId(myId, targetId);
-        if (deletedCount == 0) {
-            throw new BusinessException(ErrorCode.UN_EXPECTED_FOLLOW);
-        }
+        followsRepository.deleteByFollowerIdAndFollowingId(myId, targetId);
     }
 
     @Override

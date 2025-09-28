@@ -1,10 +1,10 @@
 package com.project.social_media_app.controller;
 
-import com.project.social_media_app.dto.request.*;
+import com.project.social_media_app.dto.request.AuthenticationRequest;
+import com.project.social_media_app.dto.request.RefreshRequest;
+import com.project.social_media_app.dto.request.RegistrationRequest;
 import com.project.social_media_app.dto.response.AuthenticationResponse;
-import com.project.social_media_app.dto.response.ResetPasswordResponse;
 import com.project.social_media_app.service.AuthenticationService;
-import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -41,19 +41,5 @@ public class AuthenticationController {
     public ResponseEntity<AuthenticationResponse> refresh(
             @RequestBody final RefreshRequest request) {
         return ResponseEntity.ok(this.authenticationService.refreshToken(request));
-    }
-
-    @PostMapping("/password/forget-password")
-    public ResponseEntity<ResetPasswordResponse> forgetPassword(
-            @Valid
-            @RequestBody final ForgetPasswordRequest request) throws MessagingException {
-        return ResponseEntity.ok(this.authenticationService.forgetPassword(request));
-    }
-
-    @PostMapping("/password/reset-password")
-    public ResponseEntity<ResetPasswordResponse> resetPassword(
-            @Valid
-            @RequestBody final ResetPasswordRequest request) {
-        return ResponseEntity.ok(this.authenticationService.resetPassword(request));
     }
 }
